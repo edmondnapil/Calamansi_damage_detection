@@ -1,4 +1,7 @@
+/** Reported result: Healthy only when the model's P(Healthy) >= 85%, otherwise Damaged. */
 export type LeafClass = "Healthy" | "Damaged";
+/** The two classes the model itself outputs probabilities for. */
+export type ModelClass = "Healthy" | "Damaged";
 
 export interface Detection {
   id: string;
@@ -16,6 +19,8 @@ export interface Detection {
 
 export interface PredictResponse extends Detection {
   low_confidence: boolean;
+  /** minimum P(Healthy) for a Healthy result (0.85) */
+  healthy_min_confidence?: number;
   warning: string | null;
   /** "leaf_regions" when the photo as a whole was not one leaf (e.g. a branch with fruit). */
   analysis: "whole_photo" | "leaf_regions";
@@ -59,6 +64,8 @@ export interface Report {
   counts: Record<LeafClass, number>;
   average_confidence: Record<LeafClass, number | null>;
   low_confidence_count: number;
+  /** minimum P(Healthy) for a Healthy result */
+  healthy_min_confidence?: number;
   daily: DailyPoint[];
 }
 
@@ -83,7 +90,7 @@ export interface ClassMetrics {
 export interface SplitMetrics {
   n: number;
   accuracy: number;
-  per_class: Record<LeafClass, ClassMetrics>;
+  per_class: Record<ModelClass, ClassMetrics>;
   macro_f1: number;
   roc_auc?: number;
   confusion_matrix: number[][];
@@ -97,7 +104,7 @@ export interface ModelInfo {
     trained_at: string;
     img_size: number;
     threshold: number;
-    train_counts: Record<LeafClass, number>;
+    train_counts: Record<ModelClass, number>;
     validation: { loss: number; accuracy: number; auc: number };
     candidates: { arch: string; val_loss: number; val_accuracy: number; val_auc: number; epochs: number; params: number }[];
   } | null;
@@ -122,8 +129,8 @@ export interface ModelInfo {
   } | null;
   dataset: {
     excluded_non_calamansi?: { count: number; reason: string };
-    unique_source_photos: Record<LeafClass, number>;
-    split_counts: Record<string, Record<LeafClass, number>>;
+    unique_source_photos: Record<ModelClass, number>;
+    split_counts: Record<string, Record<ModelClass, number>>;
     split_strategy: string;
   } | null;
 }
@@ -152,6 +159,11 @@ export interface AdminUser {
   updated_at: string | null;
   last_sign_in_at: string | null;
   must_change_password: boolean;
+}
+
+/** A detection as listed in the admin console, with its owner's name. */
+export interface AdminDetection extends Detection {
+  user_name: string | null;
 }
 
 export interface AdminUserDetail extends AdminUser {

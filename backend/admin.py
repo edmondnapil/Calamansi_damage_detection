@@ -228,18 +228,61 @@ def delete_user(user_id: str, request: Request, admin: CurrentUser = Depends(adm
 
 
 # --------------------------------------------------------------------------- activity
+@router.get("/detections")
+def detections(search: str | None = Query(None, max_length=100),
+               predicted_class: Literal["Healthy", "Damaged"] | None = None,
+               user_id: str | None = Query(None, pattern=r"^[0-9a-fA-F-]{36}$"),
+               date_from: date | None = None, date_to: date | None = None,
+               page: int = Query(1, ge=1), page_size: int = Query(20, ge=1, le=100),
+               _: CurrentUser = Depends(admin_user)):
+    """Detections of all users (or of one user), newest first, with the owner's name."""
+    if date_from and date_to and date_from > date_to:
+        raise HTTPException(400, "The start date must be on or before the end date.")
+    store = _repo()
+    items, total = store.list(search=search, predicted_class=predicted_class, date_from=date_from, date_to=date_to,
+                              offset=(page - 1) * page_size, limit=page_size, owner=user_id)
+    names = {p["id"]: p["full_name"] for p in _profiles({"select": "id,full_name"})}
+    out = []
+    for r in store.with_image_urls(items):
+        r = dict(r)
+        r["confidence"] = float(r["confidence"])
+        for k in ("prob_healthy", "prob_damaged"):
+            if r.get(k) is not None:
+                r[k] = float(r[k])
+        r.setdefault("image_url", None)
+        r["user_name"] = names.get(r.get("user_id"))
+        out.append(r)
+    return {"items": out, "total": total, "page": page, "page_size": page_size, "pages": max(1, -(-total // page_size))}
+
+
 @router.get("/activity")
 def activity(event_type: str | None = Query(None, pattern=r"^[a-z_]{3,40}$"),
              status: Literal["success", "failure", "blocked"] | None = None,
+             q: str | None = Query(None, max_length=60, description="account name or username contains"),
+             date_from: date | None = None, date_to: date | None = None,
              page: int = Query(1, ge=1), page_size: int = Query(25, ge=1, le=100),
              _: CurrentUser = Depends(admin_user)):
-    """Security events. E-mail/IP are stored only as keyed hashes and are not returned."""
+    """Security events. E-mail/IP are stored only as keyed hashes and are not returned (so `q` searches
+    the account's name and username, not e-mail addresses). Dates are whole days in the app's timezone."""
+    if date_from and date_to and date_from > date_to:
+        raise HTTPException(400, "The start date must be on or before the end date.")
     params = [("select", "id,event_type,event_status,user_id,created_at,metadata"), ("order", "created_at.desc"),
               ("offset", str((page - 1) * page_size)), ("limit", str(page_size))]
     if event_type:
         params.append(("event_type", f"eq.{event_type}"))
     if status:
         params.append(("event_status", f"eq.{status}"))
+    if date_from:
+        params.append(("created_at", f"gte.{datetime.combine(date_from, datetime.min.time(), APP_TZ).isoformat()}"))
+    if date_to:
+        params.append(("created_at", f"lt.{datetime.combine(date_to + timedelta(days=1), datetime.min.time(), APP_TZ).isoformat()}"))
+    term = (q or "").strip()
+    if term:
+        pattern = "*" + re.sub(r"[^\w .@-]", "", term)[:60] + "*"
+        ids = [p["id"] for p in _profiles({"select": "id", "or": f"(full_name.ilike.{pattern},username.ilike.{pattern})"})]
+        if not ids:
+            return {"items": [], "total": 0, "page": page, "page_size": page_size, "pages": 1}
+        params.append(("user_id", f"in.({','.join(ids)})"))
     g = gotrue()
     r = g.rest.request("GET", "/security_audit_logs", params=params, headers={**g._headers(), "Prefer": "count=exact"})
     if r.status_code >= 300:

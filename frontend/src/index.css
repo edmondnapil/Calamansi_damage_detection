@@ -4,6 +4,84 @@
 
 :root {
   color-scheme: light;
+  /* Light mode: darker text and green so cream surfaces stay readable. */
+  --surface: 255 255 255;
+  --ink: 26 46 34;
+  --ink-2: 26 46 34;
+  --ink-3: 71 85 105;
+  --leaf-50: 237 244 238;
+  --leaf-100: 214 227 218;
+  --leaf-200: 184 206 190;
+  --leaf-700: 22 101 52;
+  --brand: 22 101 52;
+  --brand-hover: 20 83 45;
+  --mint-50: 248 250 247;
+  --mint-100: 237 244 238;
+  --cream-50: 248 250 247;
+  --cream-100: 237 244 238;
+  --sage-100: 237 244 238;
+  --sage-200: 214 227 218;
+  --sage-400: 71 85 105;
+  --sage-600: 22 101 52;
+  --amber-50: 250 241 236;
+  --amber-100: 244 226 218;
+  --amber-700: 140 72 52;
+  --amber-800: 120 58 42;
+  --slate-100: 237 244 238;
+  --slate-200: 214 227 218;
+  --slate-400: 71 85 105;
+  --slate-500: 71 85 105;
+  --slate-600: 71 85 105;
+  --slate-700: 26 46 34;
+  --red-50: 254 242 242;
+  --red-100: 254 226 226;
+  --red-200: 254 202 202;
+  --red-300: 252 165 165;
+  --red-700: 185 28 28;
+  --red-800: 153 27 27;
+  --shadow: 26 46 34;
+  --focus: #166534;
+}
+
+/* Dark: deep green / charcoal with the same brand greens, not a generic black theme. */
+.dark {
+  color-scheme: dark;
+  --surface: 32 45 36;
+  --ink: 237 243 235;
+  --ink-2: 220 230 221;
+  --ink-3: 165 180 167;
+  --leaf-50: 32 48 38;
+  --leaf-100: 53 68 58;
+  --leaf-200: 78 104 84;
+  --leaf-700: 161 199 167;
+  --brand: 100 139 114;
+  --brand-hover: 86 122 100;
+  --mint-50: 20 28 23;
+  --mint-100: 25 36 29;
+  --cream-50: 20 28 23;
+  --cream-100: 25 36 29;
+  --sage-100: 36 50 41;
+  --sage-200: 53 68 58;
+  --sage-400: 130 160 136;
+  --sage-600: 161 199 167;
+  --amber-50: 58 40 34;
+  --amber-100: 78 52 44;
+  --amber-700: 224 170 150;
+  --amber-800: 236 190 172;
+  --slate-100: 36 48 40;
+  --slate-200: 53 68 58;
+  --slate-400: 140 156 144;
+  --slate-500: 165 180 167;
+  --slate-600: 180 194 182;
+  --slate-700: 210 220 212;
+  --red-50: 53 22 22;
+  --red-100: 73 27 27;
+  --red-200: 107 39 39;
+  --red-300: 142 53 53;
+  --red-700: 252 165 165;
+  --red-800: 254 202 202;
+  --shadow: 0 0 0;
+  --focus: #A1C7A7;
 }
 
 html {
@@ -11,18 +89,176 @@ html {
 }
 
 body {
-  @apply bg-mint-50 antialiased;
+  @apply bg-mint-50 text-ink antialiased;
+}
+
+/* Smooth colour change when the theme is switched (only colours, nothing that moves). */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, fill 200ms ease, stroke 200ms ease !important;
 }
 
 /* Visible keyboard focus everywhere (mouse clicks keep the cleaner look). */
 :focus-visible {
-  outline: 2px solid #2e9d5b;
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
 /* Stagger helper for lists/cards that fade in: style={{ "--i": index }} */
 .stagger > * {
   animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* Homepage leaf photos: a decorative AI scan. Transform/opacity only, so it stays off the layout. */
+.scan-hud {
+  --scan-dur: 3.6s;
+  --scan-delay: 0s;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.scan-corners {
+  position: absolute;
+  inset: 0.7rem;
+  background:
+    linear-gradient(#A8C4AC, #A8C4AC) left top / 1.15rem 2px no-repeat,
+    linear-gradient(#A8C4AC, #A8C4AC) left top / 2px 1.15rem no-repeat,
+    linear-gradient(#A8C4AC, #A8C4AC) right top / 1.15rem 2px no-repeat,
+    linear-gradient(#A8C4AC, #A8C4AC) right top / 2px 1.15rem no-repeat,
+    linear-gradient(#A8C4AC, #A8C4AC) left bottom / 1.15rem 2px no-repeat,
+    linear-gradient(#A8C4AC, #A8C4AC) left bottom / 2px 1.15rem no-repeat,
+    linear-gradient(#A8C4AC, #A8C4AC) right bottom / 1.15rem 2px no-repeat,
+    linear-gradient(#A8C4AC, #A8C4AC) right bottom / 2px 1.15rem no-repeat;
+  filter: drop-shadow(0 0 1px rgba(11, 42, 26, 0.95)) drop-shadow(0 0 5px rgba(190, 220, 75, 0.95));
+  animation: scan-corners 2.8s ease-in-out infinite;
+  animation-delay: var(--scan-delay);
+}
+
+.scan-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(212, 234, 122, 0.55), inset 0 0 24px rgba(31, 138, 76, 0.18);
+  animation: scan-corners 3.2s ease-in-out infinite;
+  animation-delay: var(--scan-delay);
+}
+
+.scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 22%;
+  background: linear-gradient(to bottom, transparent, rgba(190, 220, 75, 0.08) 35%, rgba(212, 234, 122, 0.28) 50%, rgba(190, 220, 75, 0.08) 65%, transparent);
+  animation: scan-beam var(--scan-dur) ease-in-out infinite;
+  animation-delay: var(--scan-delay);
+  will-change: transform;
+}
+
+.scan-beam::after {
+  content: "";
+  position: absolute;
+  top: 46%;
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #A8C4AC 18%, #F4F8F2 50%, #A8C4AC 82%, transparent);
+  box-shadow: 0 0 14px 2px rgba(190, 220, 75, 0.9);
+}
+
+.scan-status {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  height: 1.65rem;
+  min-width: 10.5rem;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(11, 42, 26, 0.78);
+  box-shadow: 0 0 0 1px rgba(212, 234, 122, 0.35);
+}
+
+.scan-hud--banner .scan-corners {
+  inset: 1.15rem;
+}
+
+.scan-hud--banner .scan-beam {
+  height: 14%;
+  background: linear-gradient(to bottom, transparent, rgba(190, 220, 75, 0.05) 35%, rgba(212, 234, 122, 0.16) 50%, rgba(190, 220, 75, 0.05) 65%, transparent);
+}
+
+.scan-hud--banner .scan-status {
+  top: 1.15rem;
+  right: 2.75rem;
+  bottom: auto;
+  left: auto;
+  transform: none;
+}
+
+.scan-status > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0 0.75rem;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #A8C4AC;
+  white-space: nowrap;
+  opacity: 0;
+  animation: scan-label 9s linear infinite;
+  animation-delay: var(--scan-delay);
+}
+
+.scan-status > span:nth-child(2) {
+  animation-delay: calc(var(--scan-delay) + 3s);
+}
+
+.scan-status > span:nth-child(3) {
+  animation-delay: calc(var(--scan-delay) + 6s);
+}
+
+.scan-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  flex: none;
+  border-radius: 999px;
+  background: #648B72;
+  box-shadow: 0 0 6px #A8C4AC;
+  animation: scan-corners 1.4s ease-in-out infinite;
+}
+
+@keyframes scan-beam {
+  from { transform: translate3d(0, -120%, 0); }
+  to { transform: translate3d(0, 480%, 0); }
+}
+
+@keyframes scan-corners {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@keyframes scan-label {
+  0%, 34%, 100% { opacity: 0; }
+  5%, 29% { opacity: 1; }
+}
+
+/* Sign-in panel: the outlined leaves drift slowly behind the form. */
+.auth-leaf {
+  animation: auth-sway 11s ease-in-out infinite;
+}
+.auth-leaf-alt {
+  animation-duration: 14s;
+  animation-direction: reverse;
+}
+@keyframes auth-sway {
+  0%, 100% { transform: rotate(26deg) translate3d(0, 0, 0); }
+  50% { transform: rotate(16deg) translate3d(-8px, 12px, 0); }
 }
 
 /* Respect the operating-system "reduce motion" setting. */
@@ -37,4 +273,7 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .scan-beam { display: none !important; }
+  .scan-status > span { opacity: 0 !important; }
+  .scan-status > span:last-child { opacity: 1 !important; }
 }

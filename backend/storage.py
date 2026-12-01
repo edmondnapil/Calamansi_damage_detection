@@ -250,6 +250,12 @@ class LocalRepository(Repository):
             if "user_id" not in {r[1] for r in c.execute("PRAGMA table_info(detection_logs)")}:
                 c.execute("ALTER TABLE detection_logs ADD COLUMN user_id TEXT")  # databases created before accounts
             c.execute("CREATE INDEX IF NOT EXISTS idx_user_created ON detection_logs(user_id, created_at DESC)")
+            # 85% rule for earlier records, as supabase/migrations/003_healthy_85_rule.sql (idempotent)
+            from config import HEALTHY_MIN_CONFIDENCE
+            c.execute("""UPDATE detection_logs SET predicted_class = 'Damaged',
+                         confidence = COALESCE(prob_damaged, 1 - COALESCE(prob_healthy, confidence))
+                         WHERE predicted_class = 'Healthy' AND COALESCE(prob_healthy, confidence) < ?""",
+                      (HEALTHY_MIN_CONFIDENCE,))
 
     def _conn(self):
         conn = sqlite3.connect(self.db_path)

@@ -29,7 +29,7 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 
-from config import CLASS_NAMES, EVALUATION_JSON, OUTPUTS_DIR, SEED
+from config import CLASS_NAMES, EVALUATION_JSON, OUTPUTS_DIR, SEED, HEALTHY_MIN_CONFIDENCE
 from predict import Predictor
 from prepare_dataset import background_kind, border_rgb
 from train_model import load_split
@@ -79,7 +79,7 @@ def plot_confusion(cm: list[list[int]], title: str) -> None:
 
 def main() -> None:
     predictor = Predictor(require_gate=False)  # evaluates the Healthy/Damaged classifier alone
-    t = predictor.threshold
+    t = float(HEALTHY_MIN_CONFIDENCE)
     print(f"Model: {predictor.version}  (threshold {t})")
 
     results = {}

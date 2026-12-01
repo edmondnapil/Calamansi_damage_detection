@@ -126,6 +126,39 @@ def test_activity_log_hides_hashes():
     assert all("email_hash" not in i and "ip_hash" not in i for i in items)
 
 
+def test_activity_filters_search_dates_and_combinations():
+    adm, admin_id = signed_in(APP, "actflt", admin=True)
+    username = auth.gotrue().call("GET", "/profiles", params={"id": f"eq.{admin_id}", "select": "username,full_name"},
+                                  rest=True).json()[0]["username"]
+    mine = adm.get("/api/admin/activity", params={"q": username, "page_size": 100}).json()
+    assert mine["total"] >= 1 and all(i["user_id"] == admin_id for i in mine["items"])  # sign-up/verify events of this account
+    assert adm.get("/api/admin/activity", params={"q": "no-such-account-zz"}).json()["total"] == 0
+    from datetime import date, timedelta
+    today = date.today()
+    future = adm.get("/api/admin/activity", params={"date_from": (today + timedelta(days=2)).isoformat()}).json()
+    assert future["total"] == 0
+    both = adm.get("/api/admin/activity", params={"q": username, "event_type": "signup_verify", "status": "success",
+                                                  "date_from": (today - timedelta(days=1)).isoformat(),
+                                                  "date_to": (today + timedelta(days=1)).isoformat()}).json()
+    assert both["total"] >= 1 and all(i["event_type"] == "signup_verify" and i["event_status"] == "success" for i in both["items"])
+    assert adm.get("/api/admin/activity", params={"date_from": "2026-10-10", "date_to": "2026-10-01"}).status_code == 400
+
+
+def test_users_see_only_their_own_activity():
+    me, my_id = signed_in(APP, "myact")
+    other, other_id = signed_in(APP, "otheract")
+    login(email_of(my_id), "Wrong#Pass1")  # a failed sign-in is recorded only for the e-mail address
+    mine = me.get("/api/auth/activity", params={"page_size": 100}).json()
+    events = {(i["event_type"], i["event_status"]) for i in mine["items"]}
+    assert ("signup_verify", "success") in events and any(t.startswith("login") and s == "failure" for t, s in events), events
+    assert all(set(i) == {"id", "event_type", "event_status", "created_at", "details"} for i in mine["items"])  # no hashes, no user ids
+    theirs = {i["id"] for i in other.get("/api/auth/activity", params={"page_size": 100}).json()["items"]}
+    assert not theirs & {i["id"] for i in mine["items"]}
+    only = me.get("/api/auth/activity", params={"event_type": "signup_verify", "status": "success"}).json()
+    assert only["total"] >= 1 and all(i["event_type"] == "signup_verify" for i in only["items"])
+    assert BrowserLikeClient(APP).get("/api/auth/activity").status_code == 401
+
+
 def test_change_password_signs_out_other_sessions_but_not_this_one():
     me, user_id = signed_in(APP, "chpw")
     email = email_of(user_id)

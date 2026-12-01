@@ -57,7 +57,7 @@ export default function Reports() {
                 setFrom(daysAgo(p.days - 1));
                 setTo(isoDay(new Date()));
               }}
-              className={`rounded-lg px-3 py-1.5 text-sm font-medium ${active ? "bg-forest-800 text-white" : "bg-mint-100 text-forest-800 hover:bg-leaf-100"}`}
+              className={`rounded-lg px-3 py-1.5 text-sm font-medium ${active ? "bg-forest-800 text-white" : "bg-mint-100 text-ink-3 hover:bg-leaf-100"}`}
             >
               Last {p.label}
             </button>

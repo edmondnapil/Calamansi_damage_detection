@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-10-19T04:36:05.130783+00:00",
+  "generated_at": "2026-11-21T17:11:58.792352+00:00",
   "method": "end-to-end app pipeline: stage 1 (logistic regression + novelty on ImageNet MobileNetV2 features) and stage 2 (fine-tuned MobileNetV2) on the whole photo, then on leaf regions",
   "calamansi_test_acceptance": {
     "all_photos": 1.0,
     "Damaged": 1.0,
     "Healthy": 1.0,
     "n": 130,
-    "accepted_and_correctly_classified": 0.9692,
+    "accepted_and_correctly_classified": 0.9308,
     "on_new_backgrounds": 0.8692,
     "n_new_backgrounds": 260,
     "branch_like_clusters": 0.995,

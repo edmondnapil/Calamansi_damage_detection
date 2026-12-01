@@ -145,7 +145,7 @@ function UserDetail({ id, onClose, onChanged }: { id: string; onClose: () => voi
                 <Field label="Full name" value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} error={errors.full_name} maxLength={100} />
                 <Field label="Username" value={form.username} onChange={(e) => setForm({ ...form, username: e.target.value })} error={errors.username} maxLength={30} />
                 <label className="block">
-                  <span className="text-sm font-medium text-forest-950">Account status</span>
+                  <span className="text-sm font-medium text-ink">Account status</span>
                   <select
                     value={form.account_status}
                     disabled={self}

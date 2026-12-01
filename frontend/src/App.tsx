@@ -5,6 +5,8 @@ import { EmptyState } from "./components/ui";
 import { PublicOnly, RequireAdmin, RequireAuth, RequireSignedIn } from "./lib/auth";
 import AdminAccount from "./pages/admin/Account";
 import AdminActivity from "./pages/admin/Activity";
+import AdminDetections from "./pages/admin/Detections";
+import MyActivity from "./pages/MyActivity";
 import AdminOverview from "./pages/admin/Overview";
 import AdminUsers from "./pages/admin/Users";
 import { ChangePassword, ForgotPassword, Login, Register, ResetPassword, VerifyEmail } from "./pages/AuthPages";
@@ -45,6 +47,7 @@ export default function App() {
             <Route index element={<AdminOverview />} />
             <Route path="users" element={<AdminUsers />} />
             <Route path="activity" element={<AdminActivity />} />
+            <Route path="detections" element={<AdminDetections />} />
             <Route path="account" element={<AdminAccount />} />
             <Route path="*" element={<Navigate to="/admin" replace />} />
           </Route>
@@ -57,6 +60,7 @@ export default function App() {
           <Route index element={<Dashboard />} />
           <Route path="detect" element={<Detect />} />
           <Route path="logs" element={<Logs />} />
+          <Route path="activity" element={<MyActivity />} />
           <Route path="logs/:id" element={<DetectionDetail />} />
           <Route path="reports" element={<Reports />} />
           <Route path="settings" element={<Settings />} />

@@ -1,10 +1,11 @@
-import { BarChart3, ChevronDown, FileText, Home, Image as ImageIcon, Info, LogOut, Menu, Search, Settings, ShieldCheck, X } from "lucide-react";
+import { Activity, BarChart3, ChevronDown, FileText, Home, Image as ImageIcon, Info, LogOut, Menu, Search, Settings, ShieldCheck, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import ErrorBoundary from "./ErrorBoundary";
 import sprigPhoto from "../assets/calamansi-sprig.webp";
 import { useAuth } from "../lib/auth";
 import { LeafLogo } from "./ui";
+import ThemeToggle from "./ThemeToggle";
 
 export const FULL_TITLE = "Web-Based Calamansi Leaf Damage Detection Using Image Classification";
 
@@ -15,6 +16,7 @@ const NAV: NavItem[] = [
   { to: "/app/detect", label: "Detect Leaf", icon: ImageIcon },
   { to: "/app/logs", label: "Logs", icon: FileText },
   { to: "/app/reports", label: "Reports", icon: BarChart3 },
+  { to: "/app/activity", label: "My activity", icon: Activity },
   { to: "/app/settings", label: "Settings", icon: Settings },
 ];
 
@@ -30,21 +32,21 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
         onClick={onClose}
       />
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-[264px] flex-col overflow-hidden bg-forest-900 text-white transition-transform lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-[232px] flex-col overflow-hidden border-r border-leaf-100 bg-mint-100 text-ink transition-transform lg:translate-x-0 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex items-center gap-3 px-6 pb-8 pt-7">
-          <LeafLogo size={42} />
+        <div className="flex items-center gap-2.5 px-4 pb-5 pt-5">
+          <LeafLogo size={34} />
           <div className="min-w-0">
-            <p className="text-[17px] font-bold leading-tight">Calamansi Leaf Detection</p>
-            <p className="text-xs text-white/60">Healthy vs. Damaged Classifier</p>
+            <p className="text-[14px] font-semibold leading-tight">Calamansi</p>
+            <p className="text-[11px] text-slate-500">Leaf detection</p>
           </div>
-          <button className="ml-auto p-1 text-white/70 lg:hidden" onClick={onClose} aria-label="Close menu">
-            <X size={20} />
+          <button className="ml-auto p-1 text-slate-500 lg:hidden" onClick={onClose} aria-label="Close menu">
+            <X size={18} />
           </button>
         </div>
-        <nav className="relative z-10 flex flex-col gap-1.5 px-4" aria-label="Main">
+        <nav className="relative z-10 flex flex-col gap-1 px-3" aria-label="Main">
           {items.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
@@ -52,35 +54,29 @@ function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
               end={end}
               onClick={onClose}
               className={({ isActive }) =>
-                `group relative flex items-center gap-3.5 rounded-xl px-4 py-3 text-[15px] font-medium transition ${
-                  isActive ? "bg-forest-700 text-white" : "text-white/75 hover:bg-white/5 hover:text-white"
+                `group relative flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium transition ${
+                  isActive ? "bg-leaf-50 text-ink" : "text-slate-600 hover:bg-surface hover:text-ink"
                 }`
               }
             >
               {({ isActive }) => (
                 <>
-                  {isActive && <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r bg-leaf-500" />}
-                  <Icon size={20} />
+                  {isActive && <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-r bg-leaf-600" />}
+                  <Icon size={16} strokeWidth={1.75} />
                   {label}
                 </>
               )}
             </NavLink>
           ))}
         </nav>
-        <div className="mx-6 my-6 border-t border-white/10" />
         <img
           src={sprigPhoto}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute -left-6 bottom-20 w-[80%] select-none opacity-25"
+          className="pointer-events-none absolute -left-4 bottom-16 w-[70%] select-none opacity-20"
         />
-        <div className="relative z-10 mt-auto flex items-start gap-3 px-6 pb-6">
-          <LeafLogo size={30} />
-          <p className="text-[11px] leading-snug text-white/70">
-            <span className="font-semibold text-white/90">{FULL_TITLE}</span>
-            <br />
-            Transfer learning · FastAPI · Supabase
-          </p>
+        <div className="relative z-10 mt-auto border-t border-leaf-100 px-4 py-4">
+          <p className="text-[10px] leading-snug text-slate-500">{FULL_TITLE}</p>
         </div>
       </aside>
     </>
@@ -107,13 +103,13 @@ function ProfileMenu() {
         <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-forest-800 text-sm font-semibold text-white">
           {(user?.full_name || user?.email || "?").charAt(0).toUpperCase()}
         </span>
-        <span className="hidden max-w-[160px] truncate text-sm font-semibold text-forest-950 sm:inline">{user?.full_name}</span>
+        <span className="hidden max-w-[160px] truncate text-sm font-semibold text-ink sm:inline">{user?.full_name}</span>
         <ChevronDown size={16} className="text-slate-500" />
       </button>
       {open && (
-        <div role="menu" className="absolute right-0 z-20 mt-2 w-60 origin-top-right animate-scale-in rounded-xl border border-leaf-100 bg-white p-1.5 shadow-lift">
+        <div role="menu" className="absolute right-0 z-20 mt-2 w-60 origin-top-right animate-scale-in rounded-xl border border-leaf-100 bg-surface p-1.5 shadow-lift">
           <div className="border-b border-leaf-100 px-3 pb-2 pt-1.5">
-            <p className="truncate text-sm font-semibold text-forest-950">{user?.full_name}</p>
+            <p className="truncate text-sm font-semibold text-ink">{user?.full_name}</p>
             <p className="truncate text-xs text-slate-500">{user?.email}</p>
             {user?.role === "admin" && (
               <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-forest-800 px-2 py-0.5 text-[11px] font-medium text-white">
@@ -151,8 +147,8 @@ function Header({ onMenu }: { onMenu: () => void }) {
     navigate(`/app/logs${q.trim() ? `?search=${encodeURIComponent(q.trim())}` : ""}`);
   };
   return (
-    <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-leaf-100 bg-mint-50/95 px-4 py-3 backdrop-blur sm:px-6 lg:px-8">
-      <button className="rounded-lg p-2 text-forest-800 hover:bg-mint-100 lg:hidden" onClick={onMenu} aria-label="Open menu">
+    <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-leaf-100 bg-mint-50/80 px-4 py-3 backdrop-blur-md sm:px-6 lg:px-8">
+      <button className="rounded-lg p-2 text-ink-3 hover:bg-mint-100 lg:hidden" onClick={onMenu} aria-label="Open menu">
         <Menu size={22} />
       </button>
       <form onSubmit={submit} className="relative max-w-lg flex-1" role="search">
@@ -162,10 +158,11 @@ function Header({ onMenu }: { onMenu: () => void }) {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search logs by file name, result or model…"
           aria-label="Search detection logs"
-          className="w-full rounded-xl border border-leaf-100 bg-white py-2.5 pl-10 pr-3 text-sm placeholder:text-slate-400 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-100"
+          className="w-full rounded-xl border border-leaf-100 bg-surface py-2.5 pl-10 pr-3 text-sm placeholder:text-slate-400 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-100"
         />
       </form>
-      <div className="ml-auto">
+      <div className="ml-auto flex items-center gap-2">
+        <ThemeToggle />
         <ProfileMenu />
       </div>
     </header>
@@ -181,9 +178,9 @@ export default function Layout() {
     window.scrollTo(0, 0);
   }, [pathname]);
   return (
-    <div className="min-h-screen bg-mint-50 font-sans text-forest-950">
+    <div className="min-h-screen bg-mint-50 font-sans text-ink">
       <Sidebar open={open} onClose={() => setOpen(false)} />
-      <div className="lg:pl-[264px]">
+      <div className="lg:pl-[232px]">
         <Header onMenu={() => setOpen(true)} />
         <main className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6 lg:px-8">
           <ErrorBoundary resetKey={pathname}>
@@ -193,8 +190,7 @@ export default function Layout() {
           </ErrorBoundary>
         </main>
         <footer className="px-4 pb-6 text-center text-xs text-slate-500 sm:px-6 lg:px-8">
-          {FULL_TITLE} · Predictions are limited to the model's learned Healthy and Damaged classes and are not a professional
-          plant-health diagnosis.
+          {FULL_TITLE}
         </footer>
       </div>
     </div>

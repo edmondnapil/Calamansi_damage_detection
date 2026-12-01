@@ -22,8 +22,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={t.id}
             role={t.kind === "error" ? "alert" : "status"}
-            className={`pointer-events-auto flex animate-slide-in-right items-start gap-2.5 rounded-xl border bg-white p-3.5 text-sm shadow-lift ${
-              t.kind === "error" ? "border-red-200 text-red-800" : "border-leaf-200 text-forest-950"
+            className={`pointer-events-auto flex animate-slide-in-right items-start gap-2.5 rounded-xl border bg-surface p-3.5 text-sm shadow-lift ${
+              t.kind === "error" ? "border-red-200 text-red-800" : "border-leaf-200 text-ink"
             }`}
           >
             {t.kind === "error" ? <AlertTriangle size={18} className="mt-0.5 shrink-0 text-red-600" /> : <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-leaf-600" />}
@@ -63,10 +63,10 @@ export function Modal({ title, onClose, children, wide = false }: { title: strin
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-white p-5 shadow-lift animate-scale-in sm:rounded-2xl ${wide ? "sm:max-w-2xl" : "sm:max-w-md"}`}
+        className={`max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-surface p-5 shadow-lift animate-scale-in sm:rounded-2xl ${wide ? "sm:max-w-2xl" : "sm:max-w-md"}`}
       >
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 className="text-lg font-semibold text-forest-950">{title}</h2>
+          <h2 className="text-lg font-semibold text-ink">{title}</h2>
           <button onClick={onClose} className="rounded-lg p-1.5 text-slate-500 transition hover:bg-mint-100" aria-label="Close">
             <X size={18} />
           </button>
@@ -107,7 +107,7 @@ export function ConfirmDialog({
       {confirmWord && (
         <label className="mt-4 block text-sm">
           <span className="text-slate-600">
-            Type <strong className="font-mono text-forest-950">{confirmWord}</strong> to confirm
+            Type <strong className="font-mono text-ink">{confirmWord}</strong> to confirm
           </span>
           <input
             value={typed}
@@ -117,7 +117,7 @@ export function ConfirmDialog({
         </label>
       )}
       <div className="mt-5 flex justify-end gap-2">
-        <button onClick={onClose} className="rounded-xl border border-leaf-200 px-4 py-2.5 text-sm font-semibold text-forest-800 transition hover:bg-mint-50">
+        <button onClick={onClose} className="rounded-xl border border-leaf-200 px-4 py-2.5 text-sm font-semibold text-ink-3 transition hover:bg-mint-50">
           Cancel
         </button>
         <button

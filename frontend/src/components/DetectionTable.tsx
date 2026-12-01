@@ -36,7 +36,7 @@ export default function DetectionTable({ items, compact = false }: { items: Dete
               <td className="px-4 py-2.5">
                 <ResultBadge value={d.predicted_class} />
               </td>
-              <td className="px-4 py-2.5 font-medium tabular-nums text-forest-950">{pct(d.confidence)}</td>
+              <td className="px-4 py-2.5 font-medium tabular-nums text-ink">{pct(d.confidence)}</td>
               <td className="px-4 py-2.5 text-right">
                 <Link
                   to={`/app/logs/${d.id}`}

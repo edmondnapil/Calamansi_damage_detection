@@ -31,12 +31,14 @@ import re
 import secrets
 import time
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Literal
 
 import httpx
-from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from fastapi.responses import JSONResponse
+
+from storage import APP_TZ
 from pydantic import BaseModel, Field
 
 import config  # noqa: F401  (loads backend/.env before the settings below are read)
@@ -554,6 +556,40 @@ def logout(request: Request, response: Response):
         audit("logout", "success", email=user.email, user_id=user.id, request=request)
     _clear_session(response)
     return {"message": "Signed out."}
+
+
+@router.get("/activity")
+def my_activity(event_type: str | None = Query(None, pattern=r"^[a-z_]{3,40}$"),
+                status: Literal["success", "failure", "blocked"] | None = None,
+                date_from: date | None = None, date_to: date | None = None,
+                page: int = Query(1, ge=1), page_size: int = Query(25, ge=1, le=100),
+                user: CurrentUser = Depends(current_user)):
+    """The signed-in user's own security events: those recorded for the account, and those recorded for
+    its e-mail address (e.g. failed sign-ins, codes requested). E-mail and IP hashes are not returned."""
+    if date_from and date_to and date_from > date_to:
+        raise HTTPException(400, "The start date must be on or before the end date.")
+    mine = f"user_id.eq.{user.id}"
+    if user.email:
+        mine += f",email_hash.eq.{_hash(_norm_email(user.email))}"
+    params = [("select", "id,event_type,event_status,created_at,metadata"), ("or", f"({mine})"),
+              ("order", "created_at.desc"), ("offset", str((page - 1) * page_size)), ("limit", str(page_size))]
+    if event_type:
+        params.append(("event_type", f"eq.{event_type}"))
+    if status:
+        params.append(("event_status", f"eq.{status}"))
+    if date_from:
+        params.append(("created_at", f"gte.{datetime.combine(date_from, datetime.min.time(), APP_TZ).isoformat()}"))
+    if date_to:
+        params.append(("created_at", f"lt.{datetime.combine(date_to + timedelta(days=1), datetime.min.time(), APP_TZ).isoformat()}"))
+    g = gotrue()
+    r = g.rest.request("GET", "/security_audit_logs", params=params, headers={**g._headers(), "Prefer": "count=exact"})
+    if r.status_code >= 300:
+        raise HTTPException(503, "Could not load your activity.")
+    total = int(r.headers.get("content-range", "*/0").split("/")[-1] or 0)
+    safe_meta = ("via", "reason", "fields", "status")
+    items = [{"id": e["id"], "event_type": e["event_type"], "event_status": e["event_status"], "created_at": e["created_at"],
+              "details": {k: v for k, v in (e.get("metadata") or {}).items() if k in safe_meta}} for e in r.json()]
+    return {"items": items, "total": total, "page": page, "page_size": page_size, "pages": max(1, -(-total // page_size))}
 
 
 @router.get("/me")

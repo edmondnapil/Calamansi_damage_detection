@@ -3,13 +3,13 @@ import type { ReactNode } from "react";
 import type { LeafClass } from "../lib/types";
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-2xl border border-leaf-100 bg-white shadow-card transition-shadow duration-250 ease-smooth ${className}`}>{children}</section>;
+  return <section className={`rounded-2xl border border-leaf-100 bg-surface shadow-card transition-shadow duration-250 ease-smooth ${className}`}>{children}</section>;
 }
 
 export function CardHeader({ icon, title, action }: { icon?: ReactNode; title: string; action?: ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-3 px-5 pt-5">
-      <h2 className="flex items-center gap-2.5 text-[15px] font-semibold text-forest-950">
+      <h2 className="flex items-center gap-2.5 text-[15px] font-semibold text-ink">
         {icon && <span className="text-leaf-600">{icon}</span>}
         {title}
       </h2>
@@ -21,7 +21,7 @@ export function CardHeader({ icon, title, action }: { icon?: ReactNode; title: s
 export function LeafLogo({ size = 40 }: { size?: number }) {
   return (
     <span
-      className="inline-flex shrink-0 items-center justify-center rounded-full bg-leaf-600 text-white ring-4 ring-white/10"
+      className="inline-flex shrink-0 items-center justify-center rounded-full bg-leaf-50 text-leaf-700 ring-1 ring-leaf-100"
       style={{ width: size, height: size }}
     >
       <Leaf size={size * 0.5} strokeWidth={2.2} />
@@ -29,15 +29,20 @@ export function LeafLogo({ size = 40 }: { size?: number }) {
   );
 }
 
+const RESULT_STYLE = {
+  Healthy: { badge: "bg-leaf-100 text-leaf-700", solid: "bg-leaf-600", icon: CheckCircle2, big: Leaf },
+  Damaged: { badge: "bg-amber-100 text-amber-700", solid: "bg-amber-500", icon: AlertTriangle, big: AlertTriangle },
+};
+
 /** Green for Healthy, amber for Damaged - always paired with an icon and text. */
 export function ResultBadge({ value, size = "sm" }: { value: LeafClass; size?: "sm" | "md" }) {
-  const healthy = value === "Healthy";
-  const Icon = healthy ? CheckCircle2 : AlertTriangle;
+  const style = RESULT_STYLE[value] ?? RESULT_STYLE.Damaged;
+  const Icon = style.icon;
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full font-medium ${
         size === "md" ? "px-3 py-1 text-sm" : "px-2.5 py-0.5 text-xs"
-      } ${healthy ? "bg-leaf-100 text-leaf-700" : "bg-amber-100 text-amber-700"}`}
+      } ${style.badge}`}
     >
       <Icon size={size === "md" ? 15 : 13} />
       {value}
@@ -46,13 +51,14 @@ export function ResultBadge({ value, size = "sm" }: { value: LeafClass; size?: "
 }
 
 export function StatusIcon({ value, size = 44 }: { value: LeafClass; size?: number }) {
-  const healthy = value === "Healthy";
+  const style = RESULT_STYLE[value] ?? RESULT_STYLE.Damaged;
+  const Icon = style.big;
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-full text-white ${healthy ? "bg-leaf-600" : "bg-amber-500"}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full text-white ${style.solid}`}
       style={{ width: size, height: size }}
     >
-      {healthy ? <Leaf size={size * 0.48} /> : <AlertTriangle size={size * 0.48} />}
+      <Icon size={size * 0.48} />
     </span>
   );
 }
@@ -85,7 +91,7 @@ export function EmptyState({ title, children }: { title: string; children?: Reac
       <span className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-full bg-mint-100 text-leaf-600">
         <Inbox size={22} />
       </span>
-      <p className="font-medium text-forest-950">{title}</p>
+      <p className="font-medium text-ink">{title}</p>
       {children && <div className="mt-1 max-w-sm text-sm text-slate-500">{children}</div>}
     </div>
   );
@@ -94,7 +100,7 @@ export function EmptyState({ title, children }: { title: string; children?: Reac
 const STAT_TONES = {
   green: "bg-leaf-50 text-leaf-700 ring-leaf-100",
   amber: "bg-amber-50 text-amber-700 ring-amber-100",
-  forest: "bg-mint-100 text-forest-800 ring-leaf-100",
+  forest: "bg-mint-100 text-ink-3 ring-leaf-100",
   red: "bg-red-50 text-red-700 ring-red-100",
   slate: "bg-slate-100 text-slate-700 ring-slate-200",
 };
@@ -125,7 +131,7 @@ export function StatCard({
         <p className="text-sm font-medium text-slate-500">{label}</p>
         <span className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 ${STAT_TONES[tone]}`}>{icon}</span>
       </div>
-      <p className="mt-1 text-[28px] font-bold leading-none tracking-tight tabular-nums text-forest-950">{value}</p>
+      <p className="mt-1 text-[28px] font-bold leading-none tracking-tight tabular-nums text-ink">{value}</p>
       <div className="mt-auto pt-3 text-xs text-slate-500">
         {change !== undefined && (
           <p className="flex flex-wrap items-center gap-1.5">
@@ -174,7 +180,7 @@ export const btn = {
   primary:
     "inline-flex items-center justify-center gap-2 rounded-xl bg-forest-800 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition duration-200 ease-smooth hover:bg-forest-700 hover:shadow-md active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-leaf-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100",
   secondary:
-    "inline-flex items-center justify-center gap-2 rounded-xl border border-leaf-200 bg-white px-4 py-2.5 text-sm font-semibold text-forest-800 transition duration-200 ease-smooth hover:border-leaf-500/40 hover:bg-mint-50 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-leaf-500 disabled:opacity-60 disabled:active:scale-100",
+    "inline-flex items-center justify-center gap-2 rounded-xl border border-leaf-200 bg-surface px-4 py-2.5 text-sm font-semibold text-ink-3 transition duration-200 ease-smooth hover:border-leaf-500/40 hover:bg-mint-50 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-leaf-500 disabled:opacity-60 disabled:active:scale-100",
   input:
-    "w-full rounded-xl border border-leaf-100 bg-mint-50 px-3 py-2 text-sm text-forest-950 placeholder:text-slate-400 transition duration-200 ease-smooth hover:border-leaf-200 focus:border-leaf-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-leaf-100",
+    "w-full rounded-xl border border-leaf-100 bg-mint-50 px-3 py-2 text-sm text-ink placeholder:text-slate-400 transition duration-200 ease-smooth hover:border-leaf-200 focus:border-leaf-500 focus:bg-surface focus:outline-none focus:ring-4 focus:ring-leaf-100",
 };

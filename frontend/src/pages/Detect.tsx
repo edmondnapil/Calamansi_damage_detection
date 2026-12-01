@@ -14,10 +14,7 @@ export default function Detect() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Detect Calamansi Leaf</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Upload or capture a photo of a calamansi leaf. The trained model classifies it as <strong>Healthy</strong> or{" "}
-          <strong>Damaged</strong> and the result is saved to the detection log.
-        </p>
+        <p className="mt-1 text-sm text-slate-600">Upload or take a photo of one calamansi leaf.</p>
       </div>
 
       {health.error && <ErrorBox message={health.error} onRetry={health.reload} />}
@@ -33,29 +30,11 @@ export default function Detect() {
         </div>
       </Card>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <Card className="flex gap-4 p-5">
-          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-leaf-600 text-white">
-            <Leaf size={19} />
-          </span>
-          <div className="text-sm text-slate-600">
-            <p className="font-semibold text-forest-950">What the model can do</p>
-            First check that the photo shows a calamansi leaf, then classify it as healthy-looking or damaged-looking, based on patterns learned
-            from the project's calamansi leaf dataset.
-          </div>
-        </Card>
-        <Card className="flex gap-4 p-5">
-          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-500 text-white">
-            <AlertTriangle size={19} />
-          </span>
-          <div className="text-sm text-slate-600">
-            <p className="font-semibold text-forest-950">Limitations</p>
-            Photos that are not recognised as a calamansi leaf (other plants, fruit, people, objects) are rejected instead of classified. It
-            does not name diseases or pests, and very similar leaves (e.g. other citrus) can occasionally pass the check. Treat results as an
-            aid, not a diagnosis.
-          </div>
-        </Card>
-      </div>
+      <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-500">
+        <span className="inline-flex items-center gap-1.5"><Leaf size={13} className="text-leaf-600" /> Only calamansi leaves are classified</span>
+        <span className="inline-flex items-center gap-1.5"><ScanLine size={13} className="text-leaf-600" /> Healthy needs a score of at least 85%</span>
+        <span className="inline-flex items-center gap-1.5"><AlertTriangle size={13} className="text-amber-500" /> An aid, not a diagnosis</span>
+      </p>
     </div>
   );
 }

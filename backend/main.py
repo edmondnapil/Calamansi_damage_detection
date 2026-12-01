@@ -31,7 +31,7 @@ from admin import router as admin_router
 from admin import set_repository_provider
 from auth import AUTH_ENABLED, CurrentUser, csrf_middleware, current_user
 from auth import router as auth_router
-from config import BACKEND_DIR, CLASS_NAMES, DATASET_REPORT, EVALUATION_JSON, METADATA_PATH, OUTPUTS_DIR
+from config import BACKEND_DIR, CLASS_NAMES, HEALTHY_MIN_CONFIDENCE, DATASET_REPORT, EVALUATION_JSON, METADATA_PATH, OUTPUTS_DIR
 from predict import INVALID_IMAGE_MESSAGE, InvalidImageError, ModelNotAvailableError, Predictor
 from storage import APP_TZ, LocalRepository, Repository, create_repository, daily_series
 
@@ -99,8 +99,10 @@ def predictor() -> Predictor:
 
 
 def owner_of(user: CurrentUser) -> str | None:
-    """Records a request may see: administrators all, everyone else only their own."""
-    return None if user.is_admin else user.id
+    """Records listed and counted in the detection app (dashboard, logs, reports, export): always the
+    signed-in user's own, administrators included. All users' detections are only shown in the admin
+    console (/api/admin/detections, /api/admin/overview)."""
+    return user.id
 
 
 def may_access(user: CurrentUser, record: dict) -> bool:
@@ -208,6 +210,7 @@ async def predict(file: UploadFile = File(..., description="Calamansi leaf photo
 
     out = serialize(store.with_image_urls([saved])[0])
     out["low_confidence"] = result.confidence < LOW_CONFIDENCE
+    out["healthy_min_confidence"] = HEALTHY_MIN_CONFIDENCE
     # "leaf_regions": the photo as a whole was not one leaf (e.g. a branch with fruit), so the
     # result combines the regions of it that were recognised as calamansi leaves.
     out["analysis"] = result.analysis
@@ -256,12 +259,11 @@ def stats(days: int = Query(7, ge=1, le=365), user: CurrentUser = Depends(curren
     # 4 independent queries, sent in parallel (previously 10 sequential round trips,
     # ~3.5 s against Supabase, which left the dashboard cards empty while loading).
     with ThreadPoolExecutor(max_workers=4) as pool:
-        f_healthy = pool.submit(store.count, "Healthy", owner=owner)
-        f_damaged = pool.submit(store.count, "Damaged", owner=owner)
+        f_counts = {c: pool.submit(store.count, c, owner=owner) for c in CLASS_NAMES}
         f_rows = pool.submit(store.rows_between, prev_from, today, owner=owner)
         f_latest = pool.submit(store.list, search=None, predicted_class=None, date_from=None, date_to=None,
                                offset=0, limit=1, owner=owner)
-        totals = {"Healthy": f_healthy.result(), "Damaged": f_damaged.result()}
+        totals = {c: f.result() for c, f in f_counts.items()}
         rows, (latest, _) = f_rows.result(), f_latest.result()
 
     def local_day(r) -> date:
@@ -309,6 +311,7 @@ def reports(date_from: date | None = None, date_to: date | None = None, user: Cu
         "counts": {c: len(v) for c, v in by_class.items()},
         "average_confidence": {c: (round(sum(v) / len(v), 4) if v else None) for c, v in by_class.items()},
         "low_confidence_count": sum(1 for r in rows if float(r["confidence"]) < LOW_CONFIDENCE),
+        "healthy_min_confidence": HEALTHY_MIN_CONFIDENCE,
         "daily": daily_series(rows, date_from, date_to),
     }
 

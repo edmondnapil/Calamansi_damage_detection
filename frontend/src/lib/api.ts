@@ -1,17 +1,4 @@
-import type {
-  ActivityEvent,
-  AdminOverview,
-  AdminUser,
-  AdminUserDetail,
-  AuthUser,
-  Detection,
-  Health,
-  ModelInfo,
-  Paged,
-  PredictResponse,
-  Report,
-  Stats,
-} from "./types";
+import type { ActivityEvent, AdminDetection, AdminOverview, AdminUser, AdminUserDetail, AuthUser, Detection, Health, ModelInfo, Paged, PredictResponse, Report, Stats } from "./types";
 
 /** Empty in development (Vite proxies /api); the backend URL in production builds. */
 export const API_BASE = ((import.meta.env.VITE_API_URL as string | undefined) ?? "").replace(/\/$/, "");
@@ -170,7 +157,11 @@ export const api = {
       body: JSON.stringify(body),
     }),
   deleteUser: (id: string) => request<{ message: string }>(`/api/admin/users/${encodeURIComponent(id)}`, { method: "DELETE" }),
-  adminActivity: (q: { event_type?: string; status?: string; page?: number; page_size?: number } = {}) =>
+  adminDetections: (q: { search?: string; predicted_class?: string; user_id?: string; date_from?: string; date_to?: string; page?: number; page_size?: number } = {}) =>
+    request<Paged<AdminDetection>>(`/api/admin/detections${qs({ ...q })}`),
+  myActivity: (q: { event_type?: string; status?: string; date_from?: string; date_to?: string; page?: number; page_size?: number } = {}) =>
+    request<Paged<ActivityEvent>>(`/api/auth/activity${qs({ ...q })}`),
+  adminActivity: (q: { event_type?: string; status?: string; q?: string; date_from?: string; date_to?: string; page?: number; page_size?: number } = {}) =>
     request<Paged<ActivityEvent>>(`/api/admin/activity${qs({ ...q })}`),
   exportUrl: (date_from?: string, date_to?: string, predicted_class?: string) =>
     `${API_BASE}/api/reports/export${qs({ date_from, date_to, predicted_class })}`,

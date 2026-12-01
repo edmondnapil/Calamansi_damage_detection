@@ -74,8 +74,12 @@ def test_calamansi_leaves_are_classified_and_saved(client, label):
     results = [upload(client, jpeg_bytes(p)) for p in held_out_images(label)]
     assert all(r.status_code == 201 for r in results), [r.json() for r in results]
     body = results[0].json()
-    assert body["predicted_class"] in ("Healthy", "Damaged") and 0.5 <= body["confidence"] <= 1
+    assert body["predicted_class"] in ("Healthy", "Damaged") and 0 <= body["confidence"] <= 1
     assert sum(r.json()["predicted_class"] == label for r in results) >= 2  # model agrees on most
+    for r in results:  # every saved result follows the 85% rule, computed from its own probabilities
+        b = r.json()
+        assert b["predicted_class"] == ("Healthy" if b["prob_healthy"] >= 0.85 else "Damaged"), b
+        assert b["confidence"] == pytest.approx(b["prob_healthy"] if b["predicted_class"] == "Healthy" else b["prob_damaged"], abs=1e-5)
     assert client.get("/api/stats").json()["total"]["total"] == before + len(results)
     assert client.get(f"/api/detections/{body['id']}").json()["id"] == body["id"]
 
@@ -110,6 +114,31 @@ def test_synthetic_non_leaf_images_are_rejected(client):
         img.save(buf, "JPEG")
         r = upload(client, buf.getvalue())
         assert r.status_code == 422 and r.json()["detail"]["code"] == "not_calamansi_leaf"
+
+
+@pytest.mark.parametrize("p_healthy,expected", [
+    (0.92, "Healthy"), (0.85, "Healthy"), (0.849, "Damaged"), (0.788, "Damaged"), (0.5, "Damaged"), (0.45, "Damaged"), (0.08, "Damaged"),
+])
+def test_healthy_needs_85_percent(client, p_healthy, expected):
+    """Healthy only at P(Healthy) >= 85%; every other calamansi leaf is Damaged (no third class)."""
+    label, confidence = main.state["predictor"].decide(p_healthy)
+    assert label == expected
+    assert confidence == pytest.approx(p_healthy if expected == "Healthy" else 1 - p_healthy)
+
+
+def test_earlier_healthy_records_below_85_percent_become_damaged(tmp_path):
+    """Local store: records saved before the rule are relabelled (as migration 003 does on Supabase)."""
+    import sqlite3
+    from storage import LocalRepository
+    LocalRepository(tmp_path)  # creates the table
+    with sqlite3.connect(tmp_path / "local_detections.db") as c:
+        for i, ph in (("a", 0.92), ("b", 0.788)):
+            c.execute("INSERT INTO detection_logs (id, predicted_class, confidence, prob_healthy, prob_damaged, model_version, created_at) "
+                      "VALUES (?, 'Healthy', ?, ?, ?, 'v', '2026-10-22T00:00:00+00:00')", (i, ph, ph, 1 - ph))
+    LocalRepository(tmp_path)  # opening applies the rule
+    with sqlite3.connect(tmp_path / "local_detections.db") as c:
+        rows = dict((r[0], (r[1], round(r[2], 3))) for r in c.execute("SELECT id, predicted_class, confidence FROM detection_logs"))
+    assert rows == {"a": ("Healthy", 0.92), "b": ("Damaged", 0.212)}
 
 
 def test_lemon_leaf_photo_regression(client):
@@ -160,7 +189,7 @@ def test_requests_without_a_session_are_rejected(client):
     assert no_csrf.post("/api/predict", files={"file": ("leaf.jpg", leaf, "image/jpeg")}).status_code == 403
 
 
-def test_users_only_see_their_own_detections_and_admins_see_all(client):
+def test_users_only_see_their_own_detections_and_admins_see_all_in_the_admin_console(client):
     leaf = jpeg_bytes(held_out_images("Damaged", 1)[0])
     mine = client.post("/api/predict", files={"file": ("mine.jpg", leaf, "image/jpeg")}).json()
     other, _ = signed_in(main.app, "other")
@@ -169,8 +198,17 @@ def test_users_only_see_their_own_detections_and_admins_see_all(client):
     assert other.get("/api/stats").json()["total"]["total"] == 0
     assert other.get(f"/api/images/{mine['image_path']}").status_code == 404
     assert client.get(f"/api/images/{mine['image_path']}").status_code == 200
+    import admin as admin_module
+    admin_module.set_repository_provider(main.repo)  # test_admin.py points it at its own store
     admin, _ = signed_in(main.app, "admin", admin=True)
-    assert admin.get(f"/api/detections/{mine['id']}").status_code == 200
+    # the detection app is personal for administrators too: no other user's records there ...
+    assert all(d["id"] != mine["id"] for d in admin.get("/api/detections", params={"page_size": 100}).json()["items"])
+    assert admin.get("/api/stats").json()["total"]["total"] == 0
+    # ... all users' detections are in the admin console, with the owner's name
+    listed = admin.get("/api/admin/detections", params={"page_size": 100}).json()["items"]
+    assert any(d["id"] == mine["id"] and d["user_name"] for d in listed)
+    assert admin.get(f"/api/detections/{mine['id']}").status_code == 200  # opened from the admin console
+    assert other.get("/api/admin/detections").status_code == 403
     assert admin.get("/api/admin/users").status_code == 200
     assert other.get("/api/admin/users").status_code == 403
 

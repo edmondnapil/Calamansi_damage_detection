@@ -42,7 +42,7 @@ export function SettingsPage({ title, subtitle, tabs }: { title: string; subtitl
               aria-selected={on}
               onClick={() => navigate(`${pathname}#${t.id}`, { replace: true })}
               className={`-mb-px inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium transition-colors duration-200 ease-smooth ${
-                on ? "border-leaf-600 text-forest-950" : "border-transparent text-slate-500 hover:text-forest-800"
+                on ? "border-leaf-600 text-ink" : "border-transparent text-slate-500 hover:text-ink-3"
               }`}
             >
               <t.icon size={16} className={on ? "text-leaf-600" : ""} />
@@ -63,7 +63,7 @@ function Row({ label, hint, children }: { label: string; hint?: string; children
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-leaf-100 px-5 py-4 last:border-0">
       <div className="min-w-0">
-        <p className="text-sm font-medium text-forest-950">{label}</p>
+        <p className="text-sm font-medium text-ink">{label}</p>
         {hint && <p className="mt-0.5 text-xs text-slate-500">{hint}</p>}
       </div>
       <div className="min-w-0 break-words text-right text-sm">{children}</div>
@@ -75,7 +75,7 @@ function Section({ title, action, children, className = "" }: { title: string; a
   return (
     <Card className={className}>
       <div className="flex items-center justify-between gap-3 border-b border-leaf-100 px-5 py-3.5">
-        <h2 className="text-[15px] font-semibold text-forest-950">{title}</h2>
+        <h2 className="text-[15px] font-semibold text-ink">{title}</h2>
         {action}
       </div>
       {children}
@@ -105,7 +105,7 @@ export function AccountPanel() {
             {(user.full_name || user.username).charAt(0).toUpperCase()}
           </span>
           <div className="min-w-0">
-            <p className="truncate font-semibold text-forest-950">{user.full_name}</p>
+            <p className="truncate font-semibold text-ink">{user.full_name}</p>
             <p className="truncate text-sm text-slate-500">@{user.username}</p>
             {isAdmin && (
               <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-forest-800 px-2 py-0.5 text-[11px] font-medium text-white">
@@ -122,7 +122,7 @@ export function AccountPanel() {
           <Status ok={user.account_status === "active"}>{user.account_status === "active" ? "Active" : "Suspended"}</Status>
         </Row>
         {isAdmin && (
-          <p className="mx-5 mt-4 flex gap-2 rounded-xl bg-leaf-50 p-3 text-xs text-forest-900">
+          <p className="mx-5 mt-4 flex gap-2 rounded-xl bg-leaf-50 p-3 text-xs text-ink-2">
             <ShieldCheck size={15} className="mt-0.5 shrink-0 text-leaf-700" />
             Administrator rights can only be granted on the server (create_admin.py or SQL), never from the website.
           </p>
@@ -245,8 +245,8 @@ export function SystemPanel() {
 
 function Details({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <details className="group rounded-2xl border border-leaf-100 bg-white shadow-card">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-[15px] font-semibold text-forest-950 [&::-webkit-details-marker]:hidden">
+    <details className="group rounded-2xl border border-leaf-100 bg-surface shadow-card">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-[15px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
         {title}
         <ChevronDown size={18} className="text-slate-400 transition-transform duration-200 group-open:rotate-180" />
       </summary>
@@ -276,7 +276,7 @@ export function ModelPanel() {
         {tiles.map(([k, v, s]) => (
           <Card key={k} className="p-5">
             <p className="text-xs text-slate-500">{k}</p>
-            <p className="mt-1 text-2xl font-bold text-forest-950">{v}</p>
+            <p className="mt-1 text-2xl font-bold text-ink">{v}</p>
             <p className="mt-1 text-xs text-slate-500">{s}</p>
           </Card>
         ))}

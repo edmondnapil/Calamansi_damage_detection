@@ -10,7 +10,7 @@ import { homeFor, PASSWORD_RULES, safeNext, useAuth } from "../lib/auth";
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/;
 
 const submitCls =
-  "group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-forest-800 to-leaf-700 px-4 py-3.5 text-sm font-semibold text-white shadow-md shadow-forest-900/20 transition duration-200 ease-smooth hover:-translate-y-px hover:from-forest-700 hover:to-leaf-600 hover:shadow-lg hover:shadow-forest-900/25 active:translate-y-0 active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-lime-300/60 disabled:cursor-not-allowed disabled:opacity-75 disabled:hover:translate-y-0";
+  "group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-forest-800 to-[#18713e] px-4 py-3.5 text-sm font-semibold text-white shadow-md shadow-forest-900/20 transition duration-200 ease-smooth hover:-translate-y-px hover:from-forest-700 hover:to-leaf-600 hover:shadow-lg hover:shadow-forest-900/25 active:translate-y-0 active:scale-[0.99] focus:outline-none focus-visible:ring-4 focus-visible:ring-lime-300/60 disabled:cursor-not-allowed disabled:opacity-75 disabled:hover:translate-y-0";
 
 function Submit({ busy, busyLabel, done, doneLabel, children }: { busy: boolean; busyLabel?: string; done?: boolean; doneLabel?: string; children: ReactNode }) {
   // Disabled while the request runs (and after success), so the form cannot be submitted twice.
@@ -33,7 +33,7 @@ function AltLink({ text, to, label }: { text: string; to: string; label: string 
     <p className="mt-6 short:mt-4 flex items-center gap-3 text-sm text-slate-600 before:h-px before:flex-1 before:bg-sage-200 after:h-px after:flex-1 after:bg-sage-200">
       <span>
         {text}{" "}
-        <Link to={to} className="font-semibold text-leaf-700 underline-offset-4 transition hover:text-forest-800 hover:underline">{label}</Link>
+        <Link to={to} className="font-semibold text-leaf-700 underline-offset-4 transition hover:text-ink-3 hover:underline">{label}</Link>
       </span>
     </p>
   );
@@ -112,7 +112,7 @@ export function Login() {
           readOnly={locked} onFocus={unlock} onPointerDown={unlock}
           onChange={(e) => { setPassword(e.target.value); setFieldErrors((f) => ({ ...f, password: undefined })); }} />
         <div className="-mt-1 text-right text-sm">
-          <Link to="/forgot-password" className="font-semibold text-leaf-700 underline-offset-4 transition hover:text-forest-800 hover:underline">Forgot password?</Link>
+          <Link to="/forgot-password" className="font-semibold text-leaf-700 underline-offset-4 transition hover:text-ink-3 hover:underline">Forgot password?</Link>
         </div>
         <Submit busy={busy} busyLabel="Signing in…"><LogIn size={16} /> Sign in <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" /></Submit>
       </form>
@@ -134,7 +134,7 @@ function Steps({ current }: { current: number }) {
         return (
           <li key={label} className="flex min-w-0 flex-1 flex-col gap-1.5" aria-current={on ? "step" : undefined}>
             <span className={`h-1.5 rounded-full transition-colors duration-300 ease-smooth ${done || on ? "bg-gradient-to-r from-leaf-600 to-matcha-500" : "bg-sage-200"}`} />
-            <span className={`flex items-center gap-1 truncate text-xs tiny-phone:sr-only ${on ? "font-semibold text-forest-950" : done ? "text-leaf-700" : "text-slate-400"}`}>
+            <span className={`flex items-center gap-1 truncate text-xs tiny-phone:sr-only ${on ? "font-semibold text-ink" : done ? "text-leaf-700" : "text-slate-400"}`}>
               {done ? <Check size={12} className="shrink-0" /> : <span className="tabular-nums">{i + 1}.</span>}
               {label}
             </span>
@@ -236,8 +236,8 @@ export function Register() {
       ) : (
         <form key="password" onSubmit={submit} className="animate-fade-in space-y-4 short:space-y-3" noValidate>
           <p className="rounded-xl bg-mint-50 px-3 py-2 text-xs text-slate-600 short:hidden">
-            Creating <span className="font-semibold text-forest-950">@{f.username.trim().toLowerCase()}</span> for{" "}
-            <span className="font-semibold text-forest-950">{f.email.trim()}</span>
+            Creating <span className="font-semibold text-ink">@{f.username.trim().toLowerCase()}</span> for{" "}
+            <span className="font-semibold text-ink">{f.email.trim()}</span>
           </p>
           <div>
             <PasswordField label="Password" autoComplete="new-password" value={f.password} onChange={set("password")} error={errors.password} autoFocus />

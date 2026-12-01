@@ -1,6 +1,14 @@
+/*
+ * Colours that differ between light and dark mode are CSS variables (RGB triplets), defined once in
+ * src/index.css for :root (light) and .dark. Brand colours that read well on both (forest, leaf-500/600,
+ * matcha, lime) stay fixed, so the sidebar, buttons and charts keep the same identity in both themes.
+ */
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
+  darkMode: "class", // <html class="dark">, set by public/theme-init.js and lib/theme.tsx
   theme: {
     extend: {
       // Height-based breakpoints: the sign-in pages compact themselves to fit one screen.
@@ -12,19 +20,26 @@ export default {
       },
       fontFamily: { sans: ['"Plus Jakarta Sans"', "Inter", "system-ui", "Segoe UI", "sans-serif"] },
       colors: {
-        forest: { 950: "#0b2a1a", 900: "#0f3a24", 800: "#14492e", 700: "#1a5c3a", 600: "#1f7044" },
-        leaf: { 50: "#f1f8f3", 100: "#e1f0e6", 200: "#c4e1cd", 500: "#2e9d5b", 600: "#1f8a4c", 700: "#18713e" },
-        mint: { 50: "#f5faf6", 100: "#eaf4ed" },
+        // semantic tokens
+        surface: v("surface"), // cards, inputs, dialogs, menus
+        ink: { DEFAULT: v("ink"), 2: v("ink-2"), 3: v("ink-3") }, // main text (strongest to softer)
+        // fixed brand colours (same in both themes)
+        forest: { 950: "#1c2820", 900: "#243028", 800: v("brand"), 700: v("brand-hover"), 600: "#A8C4AC" },
+        leaf: { 50: v("leaf-50"), 100: v("leaf-100"), 200: v("leaf-200"), 500: v("brand-hover"), 600: v("brand"), 700: v("leaf-700") },
+        mint: { 50: v("mint-50"), 100: v("mint-100") }, // mint-50 = page background
         // Sign-in / registration palette: warm cream, soft sage, matcha and a lime accent.
-        cream: { 50: "#fbfaf4", 100: "#f5f2e6" },
-        sage: { 100: "#e6ede2", 200: "#d2dfcc", 400: "#9fb596", 600: "#62805a" },
+        cream: { 50: v("cream-50"), 100: v("cream-100") },
+        sage: { 100: v("sage-100"), 200: v("sage-200"), 400: v("sage-400"), 600: v("sage-600") },
         matcha: { 400: "#9cc165", 500: "#7fa64a" },
         lime: { 300: "#d4ea7a", 400: "#bedc4b" },
-        amber: { 50: "#fff8e8", 100: "#fdefc8", 500: "#e0a106", 600: "#b97f00", 700: "#8f6200" },
+        amber: { 50: v("amber-50"), 100: v("amber-100"), 500: "#C97C65", 600: "#b56b56", 700: v("amber-700"), 800: v("amber-800") },
+        slate: { 100: v("slate-100"), 200: v("slate-200"), 400: v("slate-400"), 500: v("slate-500"), 600: v("slate-600"), 700: v("slate-700") },
+        red: { 50: v("red-50"), 100: v("red-100"), 200: v("red-200"), 300: v("red-300"), 700: v("red-700"), 800: v("red-800") },
       },
+      borderColor: { DEFAULT: v("leaf-100") },
       boxShadow: {
-        card: "0 1px 2px rgba(16,58,36,.05), 0 4px 16px -8px rgba(16,58,36,.12)",
-        lift: "0 2px 4px rgba(16,58,36,.06), 0 12px 28px -12px rgba(16,58,36,.22)",
+        card: "0 1px 2px rgb(var(--shadow) / .08), 0 8px 20px -10px rgb(var(--shadow) / .16)",
+        lift: "0 10px 28px -12px rgb(var(--shadow) / .22)",
       },
       // One timing scale and one easing curve for every animation in the app.
       transitionTimingFunction: { smooth: "cubic-bezier(0.22, 1, 0.36, 1)" },

@@ -8,10 +8,16 @@ __pycache__/
 *.pyc
 backend/.venv/
 backend/data/
+backend/backup_*/
+backend/*.zip
+backend/outputs/backup-*/
+backend/outputs/server_err.txt
+backend/outputs/server_log.txt
 
 # Large / generated model artefacts (re-create with train_model.py)
 backend/models/*.keras
 backend/models/*.h5
+*.tsbuildinfo
 
 # Node
 frontend/node_modules/

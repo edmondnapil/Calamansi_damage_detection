@@ -34,6 +34,7 @@ from config import (
     METADATA_PATH,
     MODELS_DIR,
     OUTPUTS_DIR,
+    HEALTHY_MIN_CONFIDENCE,
     SEED,
     SPLITS_CSV,
 )
@@ -246,7 +247,7 @@ def main() -> None:
         "trained_at": trained_at.isoformat(),
         "class_names": CLASS_NAMES,
         "output": "sigmoid = P(Healthy); confidence = probability of the predicted class",
-        "threshold": 0.5,
+        "threshold": float(HEALTHY_MIN_CONFIDENCE),
         "img_size": IMG_SIZE,
         "preprocessing": "EXIF-rotate, RGB, bilinear resize to 224x224, raw 0-255 input (normalisation inside model)",
         "train_counts": photo_counts,

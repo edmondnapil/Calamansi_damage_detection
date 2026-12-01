@@ -34,11 +34,11 @@ export default class ErrorBoundary extends Component<Props, State> {
   render() {
     if (!this.state.error) return this.props.children;
     return (
-      <div role="alert" className="mx-auto max-w-xl rounded-2xl border border-red-200 bg-white p-6 text-center shadow-card">
+      <div role="alert" className="mx-auto max-w-xl rounded-2xl border border-red-200 bg-surface p-6 text-center shadow-card">
         <span className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-700">
           <AlertTriangle size={22} />
         </span>
-        <p className="font-semibold text-forest-950">This page could not be displayed</p>
+        <p className="font-semibold text-ink">This page could not be displayed</p>
         <p className="mt-1 break-words text-sm text-slate-600" data-testid="render-error">
           {this.state.error.message}
         </p>

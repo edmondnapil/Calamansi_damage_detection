@@ -1,7 +1,16 @@
 filepath,label,model_says,p_healthy
-train/damaged/IMG20220404204952_jpg.rf.9d2c3f6c932f05f4825fe716b1500d3e.jpg,Damaged,Healthy,0.9683
-valid/damaged/20220405_114211_jpg.rf.9da07465785e632a20b0025dc63f6d59.jpg,Damaged,Healthy,0.9435
-test/healthy/IMG20220404202512_jpg.rf.013672d6f905473d60b04cf1b279b4a5.jpg,Healthy,Damaged,0.1248
-train/healthy/IMG20220404221619_jpg.rf.318fecd394a770b5819cb19eb1adcbaa.jpg,Healthy,Damaged,0.0119
-train/healthy/IMG20220404223010_jpg.rf.a6a831f3aad471233933dd1e36e99a9b.jpg,Healthy,Damaged,0.0318
-valid/healthy/IMG20220404204054_jpg.rf.b803dca331addad460e9bf8047449399.jpg,Healthy,Damaged,0.1461
+train/damaged/20220405_113103_jpg.rf.a372c3fbe4b8b8c2b571f963a041d5d6.jpg,Damaged,Healthy,0.8217
+train/damaged/IMG20220404204952_jpg.rf.9d2c3f6c932f05f4825fe716b1500d3e.jpg,Damaged,Healthy,0.9646
+train/damaged/Messenger_creation_0373C9E2-6C9C-4942-ABD7-6840E0550D4D.jpeg,Damaged,Healthy,0.8566
+train/damaged/Messenger_creation_97B7E19B-7BB8-46BD-B75B-D613DF4C8391.jpeg,Damaged,Healthy,0.9117
+train/damaged/images (10).jpeg,Damaged,Healthy,0.9424
+valid/damaged/20220405_114211_jpg.rf.9da07465785e632a20b0025dc63f6d59.jpg,Damaged,Healthy,0.9839
+test/healthy/IMG20220404202512_jpg.rf.013672d6f905473d60b04cf1b279b4a5.jpg,Healthy,Damaged,0.1023
+train/healthy/IMG20220404203004_jpg.rf.f3ca29b5d209229676e647fa1c20bb0c.jpg,Healthy,Damaged,0.1907
+train/healthy/IMG20220404203858_jpg.rf.08ec7114828aeb2186757bebb286ed05.jpg,Healthy,Damaged,0.1789
+train/healthy/IMG20220404203912_jpg.rf.93d7b1b00bdbcf9f57ea9daa912a396a.jpg,Healthy,Damaged,0.1756
+train/healthy/IMG20220404204018_jpg.rf.35d068ccea2a021ec46ff01fe1702a55.jpg,Healthy,Damaged,0.1725
+train/healthy/IMG20220404221619_jpg.rf.318fecd394a770b5819cb19eb1adcbaa.jpg,Healthy,Damaged,0.0054
+train/healthy/IMG20220404223010_jpg.rf.a6a831f3aad471233933dd1e36e99a9b.jpg,Healthy,Damaged,0.0825
+valid/healthy/IMG20220404204042_jpg.rf.ad4bb352db77e2f8c1f9687f348a181e.jpg,Healthy,Damaged,0.1258
+valid/healthy/IMG20220404204054_jpg.rf.b803dca331addad460e9bf8047449399.jpg,Healthy,Damaged,0.0802

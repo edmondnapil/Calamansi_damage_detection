@@ -1,0 +1,2002 @@
+[
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_0C7401EB-826F-415B-B988-9C31B6CAB5A7.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9021,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_14691BDB-ECDF-4CC1-B089-BF1BEA0C1594.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9076,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_152ED893-F02C-462B-9CD2-44A9DF0C2642.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.6525,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_16488F88-1C0E-4A7C-B667-4F4A8A4699C7.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.6077,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_166424D5-6CCF-4CBF-A21E-133E7E2F5B48.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_1A21DEA1-6963-41FF-B1BA-98776695F871.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.7301,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_1D008823-7460-4673-B8A1-2515E62F30C8.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_1D592208-B9A6-42E7-B813-1BADB53888F1.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.2903,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_2436059E-45C4-4F0C-BF97-E88D63F5E94A.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.1362,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_2693F15F-6AB7-4BFA-B039-EE4161A7F75F.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9816,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_36D7BB4A-B088-4FE6-937A-1107D0393DC5.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.901,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_540C294E-1C91-45D3-BED1-671ACB919C04.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_5979362E-58B3-42CE-9189-35702D3547D6.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.6454,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_5B1DB603-3FC3-477B-BE83-B8DDFFA8E109.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9578,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_5DCB8FEF-ACBA-458D-9D95-45A4A8D41964.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.595,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_681B3BAC-FFA7-41A1-B03C-0F251A2F5321.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.716,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_6A85AFF0-6FD3-4FCB-932F-57D3B7151A38.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_74E6A1EA-45D9-4891-8571-2111155B11D3.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.8453,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_79A166AA-FD85-48ED-AE2B-AD963ED4D488.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9491,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_806C5105-CEAC-441A-AAAB-62C5B4BE9D02.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9557,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_87F829D3-7A78-4563-B3F5-0D9F97D2B6DB.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.8162,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_87FF70A5-443A-4BBD-896D-38A1B0991E04.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "too different from every calamansi leaf the model was trained on",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_93DA96EE-9CB2-41AC-BAB1-223BE84513E4.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.6677,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_ABCF40BC-FA65-44AE-A89C-B32E20EA8D86.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.7904,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_ABF6B770-863D-4F35-A82A-372F84D2A851.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "too different from every calamansi leaf the model was trained on",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_AD6D2A2F-46E2-4500-9C8C-829576F392A4.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.3927,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_B06F4E49-5C87-4B44-9FA1-B179428F5C7A.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_B0D8EAF0-A2D5-4E45-B673-9105CC3A1F7E.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9545,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_B35DEC9E-5F9E-4660-9865-1B222989FD24.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9736,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_BC2F8423-8D81-4179-8544-67B7B520C019.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9805,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_BC3BF711-B05B-4B99-96F3-3E356E2B711E.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9704,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_BEE5771A-CFAB-422B-BA1B-7FBE82EF578E.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.3615,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_C39FAF1D-E729-4B54-84ED-7A604F1F4FDD.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.466,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848089-Messenger_creation_DED2652D-CE12-44EB-92E9-C61C564D14DE.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_00D9A569-99CA-4E10-A435-10FDF02A2974.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.8319,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_02CBF519-5819-4BFB-83F1-83BBADF928D9.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_0332FE25-3050-4B12-9AB2-04184F5235A5.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9868,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_08FABDED-3EC5-4816-8D0A-52DD4E709614.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.8004,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_0A0D7D63-3DC1-4B7A-88AE-8D0A865CB0D0.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.7916,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_0D6413DF-1799-483D-9EF3-05277401E317.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.7803,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_0EEC587C-DB32-46AE-9553-BBB5F34A10AD.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.773,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_1284EE8C-7082-445D-A37E-3C0DF4A54D2C.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.4776,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_164FE443-165A-4304-B446-4A398C56678F.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9487,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_195B475D-13F6-4F7D-84C9-80AAEAFD10F0.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9697,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_21BF8432-7BCF-4DCA-B262-D75E7EA4C41B.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.8723,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_24B8AE48-0C6A-4759-9EF4-7C7D01846C55.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.596,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_263FC6A7-67B5-452C-BACB-16BF2FBF8C6D.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.4059,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_2719CD55-2490-4700-8612-BA0A9A7BB753.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.7279,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_28FAAF2F-FA61-4B63-BED4-E52FD05A0F61.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.6784,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_2DFEBFAE-B983-49A1-A765-92DE29AB92DE.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.6097,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_35B50A3B-1210-4799-BD5A-B3785192F3C9.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.8083,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_38AEBB8B-91D9-4F7F-8E88-30055FEF0687.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.5409,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_39EDA002-2B8A-4E9F-BCE0-797EAE080CE2.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_3CECB7D5-7A75-4630-A667-06CB928C32F0.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.8526,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_3FC3FC7D-853C-4DDD-9CDD-5B1BFBDEC8D7.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.6455,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_414D99FC-3122-49E0-AABC-850D931588EF.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.4368,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_4B35A60A-F8D1-4557-82CB-350E290F5A1A.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9825,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_4C45AE70-04E8-471D-A2FD-0AE765F9CBEF.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.892,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_4D0F4ADC-E73C-4766-B3D4-6F3CC8A37BA4.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.7049,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_4FC153BE-BBB5-46B5-B1A1-2C0292E18CBE.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9109,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_54146FCE-BE72-4172-8E89-C5A1A736CDAE.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.5985,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_5496E744-277A-4770-B74F-E6B3FD52145B.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.8998,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_5AC2411F-53AF-40AA-BBE7-35204B2EED56.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.7801,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_5DF83533-29FA-4C06-B922-F91D98F45AEF.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.713,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_68BCE7F8-87BF-4724-8EEC-AA7FE5E61B5F.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.943,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_7074D99F-91C6-444D-AF8F-A5400ED915F6.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.8035,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_76EEFFC7-AFB8-4B24-99D0-CC072D3CC9FA.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.535,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_7BCD57A4-7309-4266-A76C-925EFA63AEF6.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.6391,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_858F89AA-CC05-4F88-8CB9-E57FFD79C66B.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_863F9658-6E57-4F72-B600-238BC28C2256.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.766,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_8E2164CB-70AF-410F-8381-435A389A17AE.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_92EE54AD-E3CC-48FB-A2E1-7C0D33BB9917.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.1456,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_94D991BB-C054-4B21-B693-0293CD8945AC.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.2063,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_97821BB6-2570-45DE-B14F-CA263DEAB901.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_9C1EBAF8-9B8E-4A56-80DC-1A09A26E13F5.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.8802,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_9F2882D8-828A-48F9-92AB-33CF2DD67FAF.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9574,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_A201AC5F-3388-49BC-8663-B95D4DE3D66A.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9218,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_A246FAC4-D858-4F23-B69F-89767806D089.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9507,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_A3825F3A-F355-4C9C-83D3-557474E681AB.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.5222,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_A55C8DA9-5393-4D89-9429-A0E291A393A3.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.7692,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_A913CB27-D26E-41EF-B5A1-89358DF24908.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9401,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_ACC519D1-B5ED-465D-B6F5-E243674B2929.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_B0F0A63A-E70B-491B-9815-EAC7C1FE8569.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.8453,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_B73E7A6B-B445-4B3F-8F65-A5ABCE45E44D.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_B8F55817-E312-49D4-9CC4-6CD5A602BBA8.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "images (10).jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9843,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "images (11).jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0184,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "images (7).jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0883,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "images (9).jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.1872,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_0251B0DA-6DCB-4D55-83AD-027ACBA6C6C1.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.1361,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_0373C9E2-6C9C-4942-ABD7-6840E0550D4D.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.5946,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_046A30B0-0F46-4878-A2BE-D1B05D58A04A.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.1121,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_0538C572-3684-4731-93F1-176DCA5C4A05.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.2359,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_0B55859A-F8A5-4CA5-A6A3-887ACD6E6020.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.5,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_0CFA9DAA-CAA0-4285-923D-623ECC770854.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0456,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_0D1E2597-F8C5-464C-B9C9-9598F2C6F245.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_0EDD15DE-1EB0-4C6F-9F79-417D03AC2EAC.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.3171,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_0EFFC4D3-E875-4BA4-B614-59CCB23788F5.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0105,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_10FA0FEA-490A-4B71-BF08-A2FD6D7AC8A3.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_13596893-0F9F-4C4B-9D8C-20D388F7FF52.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.15,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_138445BD-D38A-43F2-95D1-F0001B61C3B6.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0427,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_1694D3DF-DB3E-4D4B-8E04-478AF39057B6.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.3264,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_17109CF2-63BF-4325-BE92-C7156DAE2E69.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0125,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_1B63DAAB-2EF4-459E-8B30-70E6C1F8900E.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0299,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_1C01BB8D-B224-4C45-ACE9-37231BAEA69C.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.3239,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_1E449EE8-10AA-4075-A756-B9910895CD8E.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.7484,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_23A521C8-DE90-4F1A-8B2F-B5A1034FE0A8.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.1267,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_254A2028-5499-4F77-A0EA-BE4528DC3A68.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.7199,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_25A88D1C-4744-4947-978B-C2DF853A9DDD.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.1102,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_2BFC97BE-4829-421D-A7E5-3CA8B9F1825A.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.1864,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_310BFB9E-A432-4EEC-B7D6-9673ECFF3836.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0315,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_365D2852-F88D-4DA7-A9EB-13F11D9C3C9D.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0877,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_37C7E500-1183-4709-A732-38E47C81E988.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.1128,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_3AF8A359-26BA-4DB9-82A9-0283CABD0C0C.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.4221,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_3B22FB83-503B-4F40-A26F-F0611AFC3C97.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.2897,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_3C7874CA-DBD8-4F5D-BDC7-47EB53C9593B.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.2193,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_3DC6D69A-4E4E-4D41-80B9-FB6E4021CDEF.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0632,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_3E21AC4A-4420-4EAA-911E-925A5D983ED1.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0155,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_3F3EA80A-8050-4127-B25D-A052E61CF7C2.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0002,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_40231C42-05DA-469D-8DA8-8591ECF202BA.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.2066,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_40C91503-B321-493E-AE44-6B0F1C76D579.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.2274,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_425C82E0-E01B-4C87-8C32-5D211C7FAC07.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0473,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_4662DF30-5BA6-4FB1-B93F-2BFD9CDDEA4E.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.1975,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_500428AB-C61B-4E08-8F9E-E5D14D984B42.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.2872,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_54147FE7-5E99-45E3-BAC8-446D3D09DD71.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "too different from every calamansi leaf the model was trained on",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_557F2464-A26C-4B44-9862-A4D160C0D4CE.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.4296,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_5D727544-4269-42AC-AD20-B9AE8959B19D.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.1122,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_626A8EB4-0A4C-4FAF-9A03-DD15F51D7A67.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.1841,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_639B9715-981B-4DB9-89BC-92A2C74CF832.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0358,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_65429768-B83B-4BF5-910A-99EC3232DFD0.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.3645,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_678B9D5D-9F53-4FBA-AC91-E4A2E2CC575F.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0618,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_685755C3-B277-4FB0-B273-4FD982142F6F.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0326,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_6C1477F5-3E5C-46B6-8BAF-80EDC4E19880.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_6DB46BD1-FAF7-4E83-948D-E33B316C4B8F.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.4587,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_71E65278-FD2E-4AC8-962A-3ED530DAF37F.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.102,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_72BDBB0B-34FF-40B8-9900-CEC1924308FB.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_7352FFBF-520B-48B9-A089-8DEDEF9D9C1B.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.4632,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_7CBE95E5-A892-4D55-9211-A946F54EA90A.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.314,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_7F8D3B8E-7185-4465-B70B-06BE8367D985.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0867,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_8D17959F-EBD0-46E8-9C0E-0403FD0EB6C4.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.4431,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_948ABB07-7761-4A5B-858D-EA3920813340.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0047,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_95F5E3AF-49A1-43B3-B1A2-6333FB346E56.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.1727,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_9737D54F-A055-4A9F-8262-4F6561DD7945.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "too different from every calamansi leaf the model was trained on",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_97B7E19B-7BB8-46BD-B75B-D613DF4C8391.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.8969,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_97E80BD8-F280-40CF-A92A-B93F209D2B14.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.3693,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_98004675-D0C3-4929-A84A-4E79CADA9274.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0498,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_9AEA7DE2-456E-41F5-BA61-F88D99E58976.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_9F6E70CC-27B7-4CC6-ADB4-D78F41A8C6FF.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.4377,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_A17622DD-94F7-437A-AA9A-E1080B146DA0.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.5798,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_A19C00D6-9869-4231-A3F0-AD75128B1EE6.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.2427,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_A3A4C4C7-2783-40B7-9E86-CEAE77824E21.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0229,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_A732FFCB-FFE6-4535-895F-8648F09FF0C9.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0661,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_AA902479-46B6-42B6-B41A-565ADD57CAFE.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.3436,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_AB0C3FC5-FB85-4FA6-8A72-494D47D32932.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.326,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_B0110AF3-31F4-4003-93E9-06529B7A5669.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_B17DA664-C608-4CB7-8DF5-D1039C50F8D7.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.3525,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_B2F16E79-731C-4F27-933C-B9B4134ECE95.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.3332,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_B5834B7D-BE4A-4E17-9724-F7E2BCDBD419.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0447,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_B78CFAF9-C827-43C0-A716-C1FAF0871637.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.1132,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_B7A14253-A57D-494B-97A4-F06B9FE946D0.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.035,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_BADD7E74-F184-4DD8-BB6E-A33A0121C320.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.008,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_BC4CB46C-1AE3-4F6E-8D4D-0618AC822174.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0688,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_C545794E-2EA2-42DF-9AFF-80757EF4EE16.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.2651,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_CBDCF4DD-EDD3-4A06-A8AC-DBBA9F053BFB.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.3108,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_CD086E59-0833-4AA9-B423-9C870A159CDC.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0962,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_CD56F215-5039-49DC-9149-0DB5B83B3D8F.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.2459,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_D22289D3-0E8D-4654-8E7A-7902BEA98F94.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "too different from every calamansi leaf the model was trained on",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_D5BED808-E3F9-4C16-B0E4-03ABF6EC54F0.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_D8087309-0A65-4CA3-8AAA-564C49AC3C49.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.1772,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "train",
+    "label": "Damaged",
+    "file": "Messenger_creation_D94863ED-F8A5-453C-9C12-352852D8F05D.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.1605,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_B5445D11-2EF1-44B1-857B-6A749A6A7BD9.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9265,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_B9282243-9AC5-40E1-AA94-8E3EE49B20E7.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_BC96F336-F3EC-4A71-BDB2-3C91F010177B.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_C13E97B5-9E29-4D2E-A131-C7A411EB96FC.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.6029,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_C32EE8AE-BFF2-4795-91BA-4DCAC1B98E35.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.4612,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_CA5FA4F9-1555-441C-9694-53D62656C950.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.7768,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_D063F026-310A-4A69-9517-4AC033A9D1E2.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_D63B8AF2-2B18-49BD-8DCF-5D9EFFC253E4.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.9207,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_DABB4DC0-7A88-4E94-AB91-E47BC87B5A9B.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.1752,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "valid",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_DB761CB0-B90A-428E-B33D-D898FE7AFCC2.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_DFE0DF9F-34A5-4CD0-8033-8E7F0CCC5627.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.7443,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "valid",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_E687C73B-6DFF-409B-8D8A-5C9BED3D21E3.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_EB03AE9E-2140-486C-9959-6FFE8F8B4E70.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_F3D44FFD-2B15-4B8E-9DB1-B264B2865255.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.8287,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "valid",
+    "label": "Healthy",
+    "file": ".trashed-1797848090-Messenger_creation_F548427A-09AE-4F93-8EFF-A8E7B7B9092F.jpeg",
+    "accepted": true,
+    "pred": "Healthy",
+    "ph": 0.8954,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Damaged",
+    "file": "Messenger_creation_E2A34BCF-3918-4F1C-99F3-B9B0203E2CDC.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "too different from every calamansi leaf the model was trained on",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Damaged",
+    "file": "Messenger_creation_E2C5A763-0ED0-4DBE-AC7F-58F73E8A4B70.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0568,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "valid",
+    "label": "Damaged",
+    "file": "Messenger_creation_E3D34D2A-DE26-41CC-8683-F9856A0C5244.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Damaged",
+    "file": "Messenger_creation_E655A282-EF1E-43D5-92A3-5465B89C9227.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0387,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Damaged",
+    "file": "Messenger_creation_E8270484-E865-4496-AD03-1398FBACE5C6.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Damaged",
+    "file": "Messenger_creation_EA593034-F825-4332-85D1-BF262B745D2C.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.3802,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "valid",
+    "label": "Damaged",
+    "file": "Messenger_creation_EBFE75EF-1F0E-45F3-B34D-DA5AC236AC3C.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0282,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Damaged",
+    "file": "Messenger_creation_F09D9ACF-FAA0-4DBD-BD19-824B32305FAF.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0174,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Damaged",
+    "file": "Messenger_creation_F208681B-E7DD-4226-84C3-0A7043BC4213.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Damaged",
+    "file": "Messenger_creation_F2986342-20A7-429D-884A-B8E2A750029A.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Damaged",
+    "file": "Messenger_creation_F569189E-FC36-44CC-8829-E8D4DC58AEDD.jpeg",
+    "accepted": false,
+    "pred": null,
+    "ph": null,
+    "reason": "does not look like a calamansi leaf",
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Damaged",
+    "file": "Messenger_creation_F60BFD12-8AB3-4E2E-B8E3-1750D7F80EEC.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.3165,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "valid",
+    "label": "Damaged",
+    "file": "Messenger_creation_F74F9AB5-506D-4436-8B41-0BDEF5968D3A.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.8006,
+    "reason": null,
+    "analysis": "leaf_regions"
+  },
+  {
+    "split": "valid",
+    "label": "Damaged",
+    "file": "Messenger_creation_FBDAF85D-8EE1-4102-8D88-5328979E37AE.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0299,
+    "reason": null,
+    "analysis": "whole_photo"
+  },
+  {
+    "split": "valid",
+    "label": "Damaged",
+    "file": "Messenger_creation_FD38FD9C-C892-4481-87D2-D1F5E7EF013F.jpeg",
+    "accepted": true,
+    "pred": "Damaged",
+    "ph": 0.0357,
+    "reason": null,
+    "analysis": "whole_photo"
+  }
+]

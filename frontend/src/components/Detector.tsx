@@ -66,7 +66,7 @@ function CameraModal({ onCapture, onClose }: { onCapture: (f: File) => void; onC
   // Portal: an animated ancestor must not trap this fixed-position dialog.
   return createPortal(
     <div className="fixed inset-0 z-50 flex animate-fade-in items-center justify-center bg-forest-950/70 p-4" role="dialog" aria-modal="true" aria-label="Take a photo">
-      <div className="w-full max-w-xl rounded-2xl bg-white p-4 shadow-card">
+      <div className="w-full max-w-xl rounded-2xl bg-surface p-4 shadow-card">
         <div className="mb-3 flex items-center justify-between">
           <h3 className="font-semibold">Take a photo of the leaf</h3>
           <button onClick={onClose} className="rounded-lg p-1.5 hover:bg-mint-100" aria-label="Close camera">
@@ -134,21 +134,10 @@ function InvalidImageCard({ message, reason, onReset }: { message: string; reaso
           {reason && <p className="mt-1 text-xs text-red-700">Reason: {reason}.</p>}
         </div>
       </div>
-      <p className="text-sm text-slate-600">
-        The system checks every photo before classifying it and only classifies calamansi leaves. This image was not recognised as one, so it
-        was not classified or saved.
+      <p className="text-xs text-slate-500">
+        Not classified or saved. Tip:{" "}
+        {blurry ? "hold the camera steady and tap the leaf to focus." : "photograph calamansi leaves up close, sharp and in good light."}
       </p>
-      {blurry && (
-        <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800">
-          The photo is too blurry to tell a calamansi leaf from a similar leaf (lemon, lime, orange). Hold the camera steady, tap the
-          leaf on the screen to focus, and use good light.
-        </p>
-      )}
-      <ul className="space-y-1 text-xs text-slate-500">
-        <li>• Upload a photo where calamansi leaves are clearly visible, not only fruit, another plant, a person or an object.</li>
-        <li>• Photos of a calamansi branch or plant are fine if the leaves are large and sharp. Fruit in the photo is not a problem.</li>
-        <li>• If it really shows calamansi leaves, move closer so a few leaves fill the frame, in good light.</li>
-      </ul>
       <button onClick={onReset} className={btn.primary}>
         <RefreshCw size={16} /> Try Another Photo
       </button>
@@ -157,70 +146,82 @@ function InvalidImageCard({ message, reason, onReset }: { message: string; reaso
 }
 
 export function ResultCard({ result, onReset }: { result: PredictResponse; onReset?: () => void }) {
-  const healthy = result.predicted_class === "Healthy";
+  const cls = result.predicted_class;
+  const healthy = cls === "Healthy";
+  const minHealthy = result.healthy_min_confidence ?? 0.85;
+  const threshold = pct(minHealthy, 0);
+  // The class is already decided by the server (Healthy only at or above the threshold).
+  // A clearer photo helps when that decision rests on a weak score or on several leaf areas.
+  const suggestClearer = !healthy && (result.low_confidence || result.analysis === "leaf_regions");
+
   return (
-    <div className="space-y-3">
-      <div className={`flex items-center gap-4 rounded-2xl p-4 ${healthy ? "bg-leaf-50 ring-1 ring-leaf-200" : "bg-amber-50 ring-1 ring-amber-100"}`}>
-        <StatusIcon value={result.predicted_class} size={48} />
-        <div className="min-w-0">
+    <div className="flex h-full flex-col gap-4">
+      {/* final classification — separate from the two prediction scores below */}
+      <div className={`flex items-center gap-4 rounded-2xl p-4 ring-1 ${healthy ? "bg-leaf-50 ring-leaf-200" : "bg-amber-50 ring-amber-100"}`}>
+        <StatusIcon value={cls} size={46} />
+        <div className="min-w-0 flex-1">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Classification</p>
           <p className={`text-xl font-bold ${healthy ? "text-leaf-700" : "text-amber-700"}`}>{healthy ? "Healthy Leaf" : "Damaged Leaf"}</p>
-          <p className="text-sm text-slate-600">
-            Confidence: <span className="font-semibold text-forest-950">{pct(result.confidence)}</span>
-          </p>
+        </div>
+        <div className="text-right">
+          <p className="text-2xl font-bold tabular-nums text-ink">{pct(result.prob_healthy)}</p>
+          <p className="text-[11px] text-slate-500">Healthy score</p>
+          <p className="text-[10px] text-slate-500">Needs {threshold}</p>
         </div>
       </div>
 
-      <div className="space-y-1.5" aria-label="Class probabilities">
+      {/* model scores, unchanged; the mark on the Healthy bar is the 85% rule */}
+      <div className="space-y-2" aria-label="Prediction scores">
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Prediction scores</p>
         {(["Healthy", "Damaged"] as const).map((c) => {
           const p = c === "Healthy" ? result.prob_healthy : result.prob_damaged;
           return (
             <div key={c} className="flex items-center gap-3 text-xs">
-              <span className="w-16 text-slate-600">{c}</span>
-              <div className="h-2 flex-1 overflow-hidden rounded-full bg-mint-100">
+              <span className="w-[4.5rem] shrink-0 text-slate-600">{c}</span>
+              <div className="relative h-2 flex-1 overflow-hidden rounded-full bg-mint-100">
                 <div className={`h-full rounded-full ${c === "Healthy" ? "bg-leaf-600" : "bg-amber-500"}`} style={{ width: `${(p ?? 0) * 100}%` }} />
+                {c === "Healthy" && (
+                  <span className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-ink" style={{ left: `${minHealthy * 100}%` }} title={`${threshold} Healthy threshold`} />
+                )}
               </div>
-              <span className="w-12 text-right font-medium tabular-nums">{pct(p)}</span>
+              <span className="w-12 shrink-0 text-right font-medium tabular-nums">{pct(p)}</span>
             </div>
           );
         })}
       </div>
 
-      {!healthy && (
-        <p className="text-sm text-slate-600">
-          The model detected visual patterns it associates with damaged calamansi leaves (such as spots, discoloration or deformation). It
-          does not identify a specific disease or cause.
+      <div className="space-y-2">
+        <p className={`rounded-xl p-2.5 text-xs leading-relaxed ${healthy ? "bg-leaf-50 text-ink-2" : "bg-amber-50 text-amber-800"}`}>
+          {healthy
+            ? `The Healthy prediction reached the required ${threshold} threshold, so this leaf is classified as Healthy.`
+            : `The Healthy prediction did not reach the required ${threshold} threshold. Based on the system's classification criteria, this leaf is classified as Damaged.`}
         </p>
-      )}
-      {result.analysis === "leaf_regions" && (
-        <p className="flex gap-2 rounded-xl bg-mint-50 p-3 text-sm text-slate-600">
-          <Info size={16} className="mt-0.5 shrink-0 text-leaf-600" />
-          The photo shows more than a single leaf, so the system found {result.regions_used} areas with calamansi leaves (out of{" "}
-          {result.regions_checked} checked) and combined their results. Fruit and stems were not classified.
-        </p>
-      )}
-      {result.low_confidence && (
-        <p className="flex gap-2 rounded-xl bg-amber-50 p-3 text-sm text-amber-700">
-          <Info size={16} className="mt-0.5 shrink-0" />
-          Low confidence. The photo may be blurry, poorly lit, contain several leaves, or not show a calamansi leaf. Try another photo.
-        </p>
-      )}
-      {result.warning && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-700">{result.warning}</p>}
-
-      <p className="text-xs text-slate-500">
-        Saved {dateTime(result.created_at)} · model {result.model_version}. Confidence is the model's estimate for Healthy vs. Damaged only. It
-        says nothing about whether the leaf is calamansi: that is decided beforehand by the separate calamansi-leaf check, which this image
-        passed. Both can make mistakes, and neither is a professional plant-health diagnosis.
-      </p>
-
-      <div className="flex flex-wrap gap-2">
-        {onReset && (
-          <button onClick={onReset} className={btn.primary}>
-            <RefreshCw size={16} /> Detect Another Leaf
-          </button>
+        {!healthy && (
+          <p className="text-xs leading-relaxed text-slate-600">
+            Inspect this leaf for spots, yellowing, or other damage.
+            {suggestClearer && " If the photo is dark, blurry, or the leaf does not fill the frame, upload a clearer image."}
+          </p>
         )}
-        <Link to={`/app/logs/${result.id}`} className={btn.secondary}>
-          <Eye size={16} /> View Details
-        </Link>
+        {result.analysis === "leaf_regions" && (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-mint-100 px-2.5 py-1 text-xs font-medium text-ink-3">
+            <Info size={13} /> {result.regions_used} leaf areas combined
+          </span>
+        )}
+        {result.warning && <p className="rounded-xl bg-amber-50 p-2.5 text-xs text-amber-800">{result.warning}</p>}
+      </div>
+
+      <div className="mt-auto space-y-2.5 border-t border-leaf-100 pt-3">
+        <p className="text-xs text-slate-500">Saved {dateTime(result.created_at)}</p>
+        <div className="flex gap-2">
+          {onReset && (
+            <button onClick={onReset} className={`${btn.primary} flex-1`}>
+              <RefreshCw size={16} /> Detect another
+            </button>
+          )}
+          <Link to={`/app/logs/${result.id}`} className={`${btn.secondary} flex-1`}>
+            <Eye size={16} /> Details
+          </Link>
+        </div>
       </div>
     </div>
   );
@@ -365,7 +366,7 @@ export default function Detector({ maxMb = 5, openCamera = false }: { maxMb?: nu
   }, []);
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] [&>*]:min-w-0">
       {/* ---------- input side ---------- */}
       <div>
         <input
@@ -410,7 +411,7 @@ export default function Detector({ maxMb = 5, openCamera = false }: { maxMb?: nu
             {preparing ? (
               <Loader2 size={40} className="animate-spin text-leaf-600" />
             ) : (
-              <CloudUpload size={40} className="text-forest-800" strokeWidth={1.6} />
+              <CloudUpload size={40} className="text-ink-3" strokeWidth={1.6} />
             )}
             <p className="mt-3 font-medium">{preparing ? "Preparing the image…" : "Drag & drop a leaf image here"}</p>
             <p className="my-2 text-xs text-slate-400">or</p>
@@ -441,15 +442,15 @@ export default function Detector({ maxMb = 5, openCamera = false }: { maxMb?: nu
               )}
             </div>
             <p className="mt-3 text-xs text-slate-500">
-              You can also paste a copied image with <kbd className="rounded border border-leaf-200 bg-white px-1 font-sans">Ctrl</kbd>+
-              <kbd className="rounded border border-leaf-200 bg-white px-1 font-sans">V</kbd>
+              You can also paste a copied image with <kbd className="rounded border border-leaf-200 bg-surface px-1 font-sans">Ctrl</kbd>+
+              <kbd className="rounded border border-leaf-200 bg-surface px-1 font-sans">V</kbd>
             </p>
             <p className="mt-1 text-xs text-slate-500">JPG, PNG or WEBP up to {maxMb} MB · other formats and larger photos are converted automatically</p>
           </div>
         ) : (
           <div className="rounded-2xl border border-leaf-100 bg-mint-50/60 p-3">
             {/* Fixed-size frame: any image size or aspect ratio fits inside, undistorted and uncropped. */}
-            <div className="relative h-[260px] w-full overflow-hidden rounded-xl bg-white/60 sm:h-[340px]">
+            <div className="relative h-[260px] w-full overflow-hidden rounded-xl bg-surface/60 sm:h-[340px]">
               <img
                 src={preview}
                 alt="Selected leaf preview"
@@ -457,13 +458,13 @@ export default function Detector({ maxMb = 5, openCamera = false }: { maxMb?: nu
               />
               {loading && <Scanner />}
               {preparing && (
-                <div className="absolute inset-0 flex items-center justify-center gap-2 text-sm font-medium text-forest-900" role="status">
+                <div className="absolute inset-0 flex items-center justify-center gap-2 text-sm font-medium text-ink-2" role="status">
                   <Loader2 size={20} className="animate-spin text-leaf-600" /> Preparing the new image…
                 </div>
               )}
             </div>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <div className="mr-auto min-w-0">
+            <div className="mt-3 flex items-center gap-2">
+              <div className="min-w-0 flex-1">
                 <p className="truncate text-sm text-slate-600" title={file?.name}>
                   {file?.name} · {((file?.size ?? 0) / 1024).toFixed(0)} KB
                 </p>
@@ -478,10 +479,7 @@ export default function Detector({ maxMb = 5, openCamera = false }: { maxMb?: nu
             </div>
           </div>
         )}
-        <ul className="mt-3 space-y-1 text-xs text-slate-500">
-          <li>• Photograph one calamansi leaf, flat, filling a good part of the frame.</li>
-          <li>• Use even lighting and a plain background; avoid blur and strong shadows.</li>
-        </ul>
+        <p className="mt-3 text-xs text-slate-500">Tip: one leaf, flat, filling the frame, in even light.</p>
       </div>
 
       {/* ---------- result side ---------- */}

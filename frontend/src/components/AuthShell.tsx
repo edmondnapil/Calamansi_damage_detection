@@ -1,5 +1,5 @@
 import { AlertTriangle, ArrowLeft, CheckCircle2, Eye, EyeOff, Info, Leaf, Lock, ScanLine, ShieldCheck, Sparkles, type LucideIcon } from "lucide-react";
-import { useEffect, useId, useState, type InputHTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type InputHTMLAttributes, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import fieldPhoto from "../assets/landing/how-calamansi-field.webp";
 import heroPhoto from "../assets/landing/hero-calamansi-leaves.webp";
@@ -8,9 +8,10 @@ import { api } from "../lib/api";
 import { pct } from "../lib/format";
 import { PASSWORD_RULES } from "../lib/auth";
 import { LeafLogo } from "./ui";
+import ThemeToggle from "./ThemeToggle";
 
 const inputBase =
-  "peer w-full rounded-xl border bg-cream-50 py-3 short:py-2.5 text-sm text-forest-950 placeholder:text-slate-400 transition duration-200 ease-smooth focus:bg-white focus:outline-none focus:ring-4";
+  "peer w-full rounded-xl border bg-cream-50 py-3 short:py-2.5 text-sm text-ink placeholder:text-slate-400 transition duration-200 ease-smooth focus:bg-surface focus:outline-none focus:ring-4";
 const inputOk = "border-sage-200 hover:border-sage-400 focus:border-leaf-500 focus:ring-lime-300/40";
 const inputBad = "border-red-300 bg-red-50/40 focus:border-red-400 focus:ring-red-100";
 const iconCls = "pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sage-400 transition-colors duration-200 peer-focus:text-leaf-600";
@@ -76,9 +77,9 @@ function ModelFacts() {
   return (
     <dl className="mt-8 short:mt-6 short:pt-4 grid animate-fade-in grid-cols-3 [&>div]:flex [&>div]:flex-col-reverse [&>div]:justify-end gap-3 border-t border-white/15 pt-6">
       {facts.map(([v, k]) => (
-        <div key={k} className="min-w-0">
+        <div key={k} className="min-w-0 rounded-xl px-1 py-1 transition duration-200 hover:-translate-y-0.5 hover:bg-white/10">
           <dt className="mt-0.5 text-xs leading-snug text-white/70">{k}</dt>
-          <dd className="text-2xl font-bold tracking-tight text-lime-300">{v}</dd>
+          <dd className="text-2xl font-bold tracking-tight text-white">{v}</dd>
         </div>
       ))}
     </dl>
@@ -92,6 +93,110 @@ function LeafOutline({ className = "" }: { className?: string }) {
       <path d="M60 6C22 46 10 98 22 142c8 30 24 46 38 52 14-6 30-22 38-52C110 98 98 46 60 6Z" stroke="currentColor" strokeWidth="2.2" />
       <path d="M60 22v172M60 64l-20-16M60 92 34 72M60 120 30 98M60 148l-24-20M60 64l20-16M60 92l26-20M60 120l30-22M60 148l24-20" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
+  );
+}
+
+/** Desktop visual panel: the photo follows the pointer and the feature cards can be highlighted. */
+function LeafStage({ scene }: { scene: AuthScene }) {
+  const s = SCENES[scene];
+  const frame = useRef(0);
+  const [spot, setSpot] = useState({ x: 28, y: 36 });
+  const [shift, setShift] = useState({ x: 0, y: 0 });
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (paused || reduce) return;
+    const id = window.setInterval(() => setActive((i) => (i + 1) % FEATURES.length), 3400);
+    return () => window.clearInterval(id);
+  }, [paused]);
+
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+
+  const onMove = (e: ReactPointerEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => {
+      setSpot({ x: x * 100, y: y * 100 });
+      setShift({ x: (x - 0.5) * 18, y: (y - 0.5) * 12 });
+    });
+  };
+
+  return (
+    <aside
+      className="relative hidden overflow-hidden bg-forest-950 lg:block"
+      onPointerMove={onMove}
+      onPointerLeave={() => setShift({ x: 0, y: 0 })}
+    >
+      <img
+        src={s.photo}
+        alt={s.alt}
+        className="absolute -inset-6 h-[calc(100%+3rem)] w-[calc(100%+3rem)] max-w-none object-cover transition-transform duration-300 ease-smooth"
+        style={{ transform: `translate3d(${shift.x}px, ${shift.y}px, 0) scale(1.04)` }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#1c2820]/84 via-[#1c2820]/48 to-[#1c2820]/22" />
+      <div
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        style={{ background: `radial-gradient(380px circle at ${spot.x}% ${spot.y}%, rgba(250,250,245,0.28), transparent 58%)` }}
+      />
+      <div
+        className="scan-hud pointer-events-none absolute inset-0 scan-hud--banner"
+        style={{ "--scan-dur": "5.2s", "--scan-delay": "0.2s" } as CSSProperties}
+        aria-hidden="true"
+      >
+        <span className="scan-beam" />
+        <span className="scan-status">
+          <span><span className="scan-dot" /> AI Scanning...</span>
+          <span><span className="scan-dot" /> Analyzing Leaf...</span>
+          <span><span className="scan-dot" /> Detection Ready</span>
+        </span>
+      </div>
+      <div className="relative z-10 flex h-full flex-col p-10 text-white xl:p-12 short:p-8">
+        <Link to="/" className="flex w-fit items-center gap-3 rounded-xl">
+          <LeafLogo size={42} />
+          <span>
+            <span className="block text-[17px] font-bold leading-tight">Calamansi Leaf Detection</span>
+            <span className="block text-xs text-white/65">Image-based plant-health check</span>
+          </span>
+        </Link>
+        <div className="my-auto max-w-lg py-8 short:py-4">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/90 ring-1 ring-white/20">
+            <Leaf size={13} /> {s.eyebrow}
+          </span>
+          <h2 className="mt-5 text-[34px] font-bold leading-[1.15] tracking-tight xl:text-[40px] short:mt-4 short:text-[30px] short:xl:text-[32px]">{s.heading}</h2>
+          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/80">{s.text}</p>
+          <ul className="mt-8 space-y-2.5 short:mt-6 short:space-y-2 tiny:hidden">
+            {FEATURES.map(([I, t, d], i) => (
+              <li key={t}>
+                <button
+                  type="button"
+                  onMouseEnter={() => { setActive(i); setPaused(true); }}
+                  onMouseLeave={() => setPaused(false)}
+                  onFocus={() => { setActive(i); setPaused(true); }}
+                  onBlur={() => setPaused(false)}
+                  className={`flex w-full items-start gap-3.5 rounded-2xl px-3 py-2.5 text-left transition duration-200 ${
+                    active === i ? "bg-white/15 ring-1 ring-white/25" : "bg-white/0 hover:bg-white/10"
+                  }`}
+                >
+                  <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ring-1 transition ${active === i ? "bg-white/20 text-white ring-white/30" : "bg-white/10 text-white/80 ring-white/10"}`}>
+                    <I size={18} />
+                  </span>
+                  <span className="pt-0.5">
+                    <span className="block text-sm font-semibold">{t}</span>
+                    <span className={`block text-[13px] text-white/70 short:hidden ${active === i ? "" : "opacity-70"}`}>{d}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <ModelFacts />
+        </div>
+        <p className="text-[11px] text-white/50">{s.credit}</p>
+      </div>
+    </aside>
   );
 }
 
@@ -111,51 +216,19 @@ export default function AuthShell({
 }) {
   const s = SCENES[scene];
   return (
-    <div className="grid h-dvh overflow-hidden bg-cream-50 font-sans text-forest-950 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)]">
-      {/* ---- visual panel (desktop) */}
-      <aside className="relative hidden overflow-hidden bg-forest-950 lg:block">
-        <img src={s.photo} alt={s.alt} className="absolute inset-0 h-full w-full object-cover opacity-90" />
-        <div className="absolute inset-0 bg-gradient-to-br from-forest-950/80 via-forest-900/55 to-forest-950/95" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(190,220,75,0.18),transparent_55%)]" />
-        <div className="relative flex h-full flex-col p-10 text-white xl:p-12 short:p-8">
-          <Link to="/" className="flex w-fit items-center gap-3 rounded-xl">
-            <LeafLogo size={42} />
-            <span>
-              <span className="block text-[17px] font-bold leading-tight">Calamansi Leaf Detection</span>
-              <span className="block text-xs text-white/65">Image-based plant-health check</span>
-            </span>
-          </Link>
-          <div className="my-auto max-w-lg animate-fade-up py-8 short:py-4">
-            <span className="inline-flex items-center gap-2 rounded-full bg-lime-400/15 px-3 py-1 text-xs font-semibold text-lime-300 ring-1 ring-lime-300/30">
-              <Leaf size={13} /> {s.eyebrow}
-            </span>
-            <h2 className="mt-5 text-[34px] font-bold leading-[1.15] tracking-tight xl:text-[40px] short:mt-4 short:text-[30px] short:xl:text-[32px]">{s.heading}</h2>
-            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/80">{s.text}</p>
-            <ul className="mt-8 space-y-3.5 short:mt-6 short:space-y-2.5 tiny:hidden">
-              {FEATURES.map(([I, t, d]) => (
-                <li key={t} className="flex items-start gap-3.5">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-forest-800/80 text-lime-300 ring-1 ring-white/10">
-                    <I size={18} />
-                  </span>
-                  <span className="pt-0.5">
-                    <span className="block text-sm font-semibold">{t}</span>
-                    <span className="block text-[13px] text-white/65 short:hidden">{d}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <ModelFacts />
-          </div>
-          <p className="text-[11px] text-white/50">{s.credit}</p>
-        </div>
-      </aside>
+    <div className="grid h-dvh overflow-hidden bg-cream-50 font-sans text-ink lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)]">
+      <LeafStage scene={scene} />
 
       {/* ---- form side */}
       <div className="relative flex min-h-0 min-w-0 flex-col overflow-y-auto overflow-x-hidden">
         {/* clipped decoration layer: the leaves must never make the page scroll */}
         <div className="pointer-events-none absolute inset-0 hidden overflow-hidden lg:block" aria-hidden="true">
-          <LeafOutline className="absolute -right-12 top-24 h-64 w-40 rotate-[28deg] text-sage-200" />
-          <LeafOutline className="absolute -bottom-14 -left-6 h-72 w-44 -rotate-[24deg] text-sage-200/80" />
+          <div className="auth-leaf absolute -right-12 top-24">
+            <LeafOutline className="h-64 w-40 text-sage-200" />
+          </div>
+          <div className="auth-leaf auth-leaf-alt absolute -bottom-14 -left-6">
+            <LeafOutline className="h-72 w-44 text-sage-200/80" />
+          </div>
         </div>
 
         {/* compact photo banner (phones and tablets) */}
@@ -168,27 +241,31 @@ export default function AuthShell({
                 <LeafLogo size={36} />
                 <span className="text-[15px] font-bold leading-tight">Calamansi Leaf Detection</span>
               </Link>
-              <Link to="/" className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-sm font-medium text-white/85 transition hover:bg-white/10">
-                <ArrowLeft size={15} /> Home
-              </Link>
+              <div className="flex items-center gap-1">
+                <ThemeToggle onDark className="h-9 w-9" />
+                <Link to="/" className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-sm font-medium text-white/85 transition hover:bg-white/10">
+                  <ArrowLeft size={15} /> Home
+                </Link>
+              </div>
             </div>
             <p className="mt-auto hidden max-w-sm text-lg font-semibold leading-snug sm:block short:hidden">{s.heading}</p>
           </div>
         </div>
 
-        <div className="absolute right-6 top-5 z-10 hidden lg:block">
-          <Link to="/" className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm font-medium text-sage-600 transition hover:bg-sage-100 hover:text-forest-900">
+        <div className="absolute right-6 top-5 z-10 hidden items-center gap-2 lg:flex">
+          <ThemeToggle className="h-9 w-9" />
+          <Link to="/" className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm font-medium text-sage-600 transition hover:bg-sage-100 hover:text-ink-2">
             <ArrowLeft size={15} /> Back to home
           </Link>
         </div>
 
         <div className="relative mx-auto -mt-7 flex w-full max-w-[460px] flex-1 flex-col justify-start px-4 pb-4 sm:px-0 lg:mt-0 lg:justify-center lg:py-6 short:lg:py-3">
-          <div className="animate-fade-up overflow-hidden rounded-3xl border border-sage-200/70 bg-white shadow-lift">
-            <div className="h-1.5 bg-gradient-to-r from-forest-700 via-leaf-500 to-lime-400" />
+          <div className="animate-fade-up overflow-hidden rounded-3xl border border-sage-200/70 bg-surface/90 shadow-lift backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:shadow-card focus-within:border-sage-400">
+            <div className="h-1 bg-leaf-200" />
             <div className="p-5 sm:p-8 short:sm:px-7 short:sm:py-6 tiny:p-4">
               {/* icon beside the title: one line less than stacking them */}
               <div className="flex items-center gap-3.5">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-leaf-500 to-forest-700 text-white shadow-md shadow-leaf-600/25">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-leaf-50 text-leaf-700 ring-1 ring-leaf-100">
                   <Icon size={21} />
                 </span>
                 <h1 className="text-[24px] font-bold leading-tight tracking-tight sm:text-[27px]">{title}</h1>
@@ -214,7 +291,7 @@ export function Field({ label, error, hint, icon: Icon, id, ...props }: FieldPro
   const msgId = `${fid}-msg`;
   return (
     <div>
-      <label htmlFor={fid} className="text-sm font-semibold text-forest-950">{label}</label>
+      <label htmlFor={fid} className="text-sm font-semibold text-ink">{label}</label>
       <div className="relative mt-1.5">
         <input
           id={fid}
@@ -251,7 +328,7 @@ export function PasswordField({
   const onKey = (e: KeyboardEvent<HTMLInputElement>) => setCaps(e.getModifierState?.("CapsLock") ?? false);
   return (
     <div>
-      <label htmlFor={fid} className="text-sm font-semibold text-forest-950">{label}</label>
+      <label htmlFor={fid} className="text-sm font-semibold text-ink">{label}</label>
       <div className="relative mt-1.5">
         <input
           id={fid}
@@ -267,7 +344,7 @@ export function PasswordField({
         <button
           type="button"
           onClick={() => setShow((s) => !s)}
-          className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg p-2 text-sage-600 transition hover:bg-sage-100 hover:text-forest-800"
+          className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg p-2 text-sage-600 transition hover:bg-sage-100 hover:text-ink-3"
           aria-label={show ? "Hide password" : "Show password"}
           aria-pressed={show}
         >
@@ -348,7 +425,7 @@ export function CodeField({ value, onChange }: { value: string; onChange: (v: st
   const active = Math.min(value.length, 5);
   return (
     <div>
-      <label htmlFor={id} className="text-sm font-semibold text-forest-950">6-digit code</label>
+      <label htmlFor={id} className="text-sm font-semibold text-ink">6-digit code</label>
       <div className="relative mt-1.5">
         <div className="grid grid-cols-6 gap-2" aria-hidden="true">
           {Array.from({ length: 6 }, (_, i) => (
@@ -356,9 +433,9 @@ export function CodeField({ value, onChange }: { value: string; onChange: (v: st
               key={i}
               className={`grid h-14 short:h-12 place-items-center rounded-xl border-2 font-mono text-2xl font-semibold transition duration-200 ease-smooth ${
                 focused && i === active
-                  ? "border-leaf-500 bg-white ring-4 ring-lime-300/40"
+                  ? "border-leaf-500 bg-surface ring-4 ring-lime-300/40"
                   : value[i]
-                    ? "border-leaf-200 bg-leaf-50 text-forest-900"
+                    ? "border-leaf-200 bg-leaf-50 text-ink-2"
                     : "border-sage-200 bg-cream-50"
               }`}
             >

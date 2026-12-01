@@ -28,7 +28,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-from config import CLASS_NAMES, IMG_SIZE, METADATA_PATH, MODELS_DIR
+from config import CLASS_NAMES, HEALTHY_MIN_CONFIDENCE, IMG_SIZE, METADATA_PATH, MODELS_DIR
 
 GATE_PATH = MODELS_DIR / "leaf_gate.npz"
 GATE_EXTRACTOR_PATH = MODELS_DIR / "leaf_gate_extractor.keras"
@@ -256,8 +256,19 @@ class Predictor:
         p = self.model.predict(arrs.astype(np.float32), batch_size=32, verbose=0).ravel()
         p1 = float(np.average(p, weights=weights))
         probs = {self.class_names[0]: 1.0 - p1, self.class_names[1]: p1}
-        label = self.class_names[1] if p1 >= self.threshold else self.class_names[0]
-        return label, probs[label], probs
+        label, conf = self.decide(p1)
+        return label, conf, probs
+
+    def decide(self, p_healthy: float) -> tuple[str, float]:
+        """Result reported by the app, from the model's P(Healthy); the probabilities are unchanged.
+
+        Healthy only when P(Healthy) >= HEALTHY_MIN_CONFIDENCE (85%); every other leaf is Damaged.
+        Confidence = the model's probability of the reported class (so a leaf with P(Healthy) 0.79
+        is Damaged with confidence 0.21, which the app shows as low confidence and explains).
+        Only images that passed the calamansi-leaf check get here."""
+        if p_healthy >= HEALTHY_MIN_CONFIDENCE:
+            return "Healthy", p_healthy
+        return "Damaged", 1.0 - p_healthy
 
     def predict_array(self, arr: np.ndarray) -> Prediction:
         """Classify an already preprocessed 224x224 image (whole photo only)."""

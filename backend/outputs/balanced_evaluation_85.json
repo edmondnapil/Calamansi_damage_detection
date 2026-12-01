@@ -1,0 +1,101 @@
+{
+  "created_at": "2026-11-21T16:39:44.497900+00:00",
+  "model_version": "mobilenetv2-20261121-1635",
+  "architecture": "mobilenetv2",
+  "model_file": "calamansi_mobilenetv2.keras",
+  "threshold": 0.85,
+  "evaluation_scope": "Healthy/Damaged classifier only (leaf validation not applied)",
+  "manifest_sha256": "d32a00aa9a176acce61ff075e679aff413d3bb43a7c12118da09ce97e2da1a9b",
+  "train": {
+    "n": 720,
+    "accuracy": 0.925,
+    "per_class": {
+      "Damaged": {
+        "precision": 0.8791,
+        "recall": 0.9831,
+        "f1": 0.9282,
+        "support": 355
+      },
+      "Healthy": {
+        "precision": 0.9814,
+        "recall": 0.8685,
+        "f1": 0.9215,
+        "support": 365
+      }
+    },
+    "macro_f1": 0.9249,
+    "confusion_matrix": [
+      [
+        349,
+        6
+      ],
+      [
+        48,
+        317
+      ]
+    ],
+    "roc_auc": 0.9928
+  },
+  "val": {
+    "n": 150,
+    "accuracy": 0.9667,
+    "per_class": {
+      "Damaged": {
+        "precision": 0.9605,
+        "recall": 0.9733,
+        "f1": 0.9669,
+        "support": 75
+      },
+      "Healthy": {
+        "precision": 0.973,
+        "recall": 0.96,
+        "f1": 0.9664,
+        "support": 75
+      }
+    },
+    "macro_f1": 0.9667,
+    "confusion_matrix": [
+      [
+        73,
+        2
+      ],
+      [
+        3,
+        72
+      ]
+    ],
+    "roc_auc": 0.9938
+  },
+  "test": {
+    "n": 130,
+    "accuracy": 0.9308,
+    "per_class": {
+      "Damaged": {
+        "precision": 0.8961,
+        "recall": 0.9857,
+        "f1": 0.9388,
+        "support": 70
+      },
+      "Healthy": {
+        "precision": 0.9811,
+        "recall": 0.8667,
+        "f1": 0.9204,
+        "support": 60
+      }
+    },
+    "macro_f1": 0.9296,
+    "confusion_matrix": [
+      [
+        69,
+        1
+      ],
+      [
+        8,
+        52
+      ]
+    ],
+    "roc_auc": 0.9848
+  },
+  "test_correct": 121,
+  "test_incorrect": 9
+}

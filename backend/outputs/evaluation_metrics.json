@@ -1,199 +1,199 @@
 {
-  "evaluated_at": "2026-10-15T06:52:33.154808+00:00",
-  "model_version": "mobilenetv2-20261015-0651",
+  "evaluated_at": "2026-11-21T13:51:01.706384+00:00",
+  "model_version": "mobilenetv2-20261121-1141",
   "architecture": "mobilenetv2",
-  "trained_at": "2026-10-15T06:51:06.313368+00:00",
+  "trained_at": "2026-11-21T11:41:25.073628+00:00",
   "threshold": 0.5,
   "test": {
     "n": 130,
-    "accuracy": 0.9692,
+    "accuracy": 0.9615,
     "per_class": {
       "Damaged": {
-        "precision": 0.9714,
+        "precision": 0.9577,
         "recall": 0.9714,
-        "f1": 0.9714,
+        "f1": 0.9645,
         "support": 70
       },
       "Healthy": {
-        "precision": 0.9667,
-        "recall": 0.9667,
-        "f1": 0.9667,
+        "precision": 0.9661,
+        "recall": 0.95,
+        "f1": 0.958,
         "support": 60
       }
     },
-    "macro_f1": 0.969,
+    "macro_f1": 0.9613,
     "confusion_matrix": [
       [
         68,
         2
       ],
       [
-        2,
-        58
+        3,
+        57
       ]
     ],
-    "roc_auc": 0.9864
+    "roc_auc": 0.9905
   },
   "validation": {
-    "n": 130,
-    "accuracy": 0.9538,
+    "n": 160,
+    "accuracy": 0.9437,
     "per_class": {
       "Damaged": {
-        "precision": 0.9848,
-        "recall": 0.9286,
-        "f1": 0.9559,
-        "support": 70
+        "precision": 0.9872,
+        "recall": 0.9059,
+        "f1": 0.9448,
+        "support": 85
       },
       "Healthy": {
-        "precision": 0.9219,
-        "recall": 0.9833,
-        "f1": 0.9516,
-        "support": 60
+        "precision": 0.9024,
+        "recall": 0.9867,
+        "f1": 0.9427,
+        "support": 75
       }
     },
-    "macro_f1": 0.9537,
+    "macro_f1": 0.9437,
     "confusion_matrix": [
       [
-        65,
-        5
+        77,
+        8
       ],
       [
         1,
-        59
+        74
       ]
     ],
-    "roc_auc": 0.9969
+    "roc_auc": 0.9955
   },
   "train_no_augmentation": {
-    "n": 611,
-    "accuracy": 0.9624,
+    "n": 781,
+    "accuracy": 0.9513,
     "per_class": {
       "Damaged": {
-        "precision": 0.95,
-        "recall": 0.9818,
-        "f1": 0.9656,
-        "support": 329
+        "precision": 0.9372,
+        "recall": 0.9734,
+        "f1": 0.955,
+        "support": 414
       },
       "Healthy": {
-        "precision": 0.9779,
-        "recall": 0.9397,
-        "f1": 0.9584,
-        "support": 282
+        "precision": 0.9687,
+        "recall": 0.9264,
+        "f1": 0.9471,
+        "support": 367
       }
     },
-    "macro_f1": 0.962,
+    "macro_f1": 0.951,
     "confusion_matrix": [
       [
-        323,
-        6
+        403,
+        11
       ],
       [
-        17,
-        265
+        27,
+        340
       ]
     ],
-    "roc_auc": 0.9944
+    "roc_auc": 0.9917
   },
   "overfitting_check": {
-    "train_minus_test_accuracy": -0.0068,
+    "train_minus_test_accuracy": -0.0102,
     "assessment": "small gap - no strong sign of overfitting"
   },
   "test_by_background": {
     "blue": {
       "n": 130,
-      "accuracy": 0.9692,
+      "accuracy": 0.9615,
       "per_class": {
         "Damaged": {
-          "precision": 0.9714,
+          "precision": 0.9577,
           "recall": 0.9714,
-          "f1": 0.9714,
+          "f1": 0.9645,
           "support": 70
         },
         "Healthy": {
-          "precision": 0.9667,
-          "recall": 0.9667,
-          "f1": 0.9667,
+          "precision": 0.9661,
+          "recall": 0.95,
+          "f1": 0.958,
           "support": 60
         }
       },
-      "macro_f1": 0.969,
+      "macro_f1": 0.9613,
       "confusion_matrix": [
         [
           68,
           2
         ],
         [
-          2,
-          58
+          3,
+          57
         ]
       ],
-      "roc_auc": 0.9864
+      "roc_auc": 0.9905
     }
   },
   "test_leaves_on_new_backgrounds": {
     "single_leaf_new_background": {
       "n": 260,
-      "accuracy": 0.8962,
+      "accuracy": 0.9077,
       "per_class": {
         "Damaged": {
-          "precision": 0.9185,
-          "recall": 0.8857,
-          "f1": 0.9018,
+          "precision": 0.9203,
+          "recall": 0.9071,
+          "f1": 0.9137,
           "support": 140
         },
         "Healthy": {
-          "precision": 0.872,
+          "precision": 0.8934,
           "recall": 0.9083,
-          "f1": 0.8898,
+          "f1": 0.9008,
           "support": 120
         }
       },
-      "macro_f1": 0.8958,
+      "macro_f1": 0.9072,
       "confusion_matrix": [
         [
-          124,
-          16
+          127,
+          13
         ],
         [
           11,
           109
         ]
       ],
-      "roc_auc": 0.9501
+      "roc_auc": 0.9525
     },
     "branch_like_clusters": {
       "n": 200,
-      "accuracy": 0.99,
+      "accuracy": 0.985,
       "per_class": {
         "Damaged": {
-          "precision": 0.9804,
-          "recall": 1.0,
-          "f1": 0.9901,
+          "precision": 0.9802,
+          "recall": 0.99,
+          "f1": 0.9851,
           "support": 100
         },
         "Healthy": {
-          "precision": 1.0,
+          "precision": 0.9899,
           "recall": 0.98,
-          "f1": 0.9899,
+          "f1": 0.9849,
           "support": 100
         }
       },
-      "macro_f1": 0.99,
+      "macro_f1": 0.985,
       "confusion_matrix": [
         [
-          100,
-          0
+          99,
+          1
         ],
         [
           2,
           98
         ]
       ],
-      "roc_auc": 0.999
+      "roc_auc": 0.9988
     }
   },
-  "misclassified_test_count": 4,
-  "train_label_review_count": 6,
+  "misclassified_test_count": 5,
+  "train_label_review_count": 15,
   "notes": [
     "Metrics are from the held-out test split, which was never used for training or model selection.",
     "All white-background photos are Damaged; see test_by_background for blue-background-only accuracy.",

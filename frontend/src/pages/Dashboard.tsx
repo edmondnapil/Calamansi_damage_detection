@@ -182,7 +182,8 @@ function ResultSplit({ stats, days }: { stats: ReturnType<typeof useAsync<Stats>
         )}
         <p className="mt-5 flex gap-2 rounded-xl border border-leaf-100 bg-mint-50 p-3 text-xs leading-relaxed text-slate-600">
           <Info size={15} className="mt-0.5 shrink-0 text-leaf-700" />
-          Results are limited to Healthy or Damaged. The system does not diagnose specific diseases.
+          A leaf is called Healthy only at 85% confidence or more; otherwise it is reported as Damaged. The system does not
+          diagnose specific diseases.
         </p>
         <Link to="/app/reports" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-leaf-700 hover:underline">
           Reports &amp; export <ArrowRight size={15} />
@@ -203,7 +204,7 @@ export default function Dashboard() {
       <section className="space-y-3">
         <SectionLabel
           action={
-            <select value={days} onChange={(e) => setDays(Number(e.target.value))} className="rounded-lg border border-leaf-100 bg-white px-2.5 py-1.5 text-sm" aria-label="Period">
+            <select value={days} onChange={(e) => setDays(Number(e.target.value))} className="rounded-lg border border-leaf-100 bg-surface px-2.5 py-1.5 text-sm" aria-label="Period">
               {RANGES.map((r) => (
                 <option key={r} value={r}>
                   Last {r} days

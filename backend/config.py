@@ -35,6 +35,9 @@ EVALUATION_JSON = OUTPUTS_DIR / "evaluation_metrics.json"
 # Binary task. Index order is alphabetical and fixed: the model's single
 # sigmoid output is P(class index 1) = P("Healthy").
 CLASS_NAMES = ["Damaged", "Healthy"]
+# A leaf is reported Healthy only when the model gives P(Healthy) >= this value; otherwise it is
+# reported Damaged (see predict.Predictor.decide). The model's 0.5 decision point is not used.
+HEALTHY_MIN_CONFIDENCE = float(os.getenv("HEALTHY_MIN_CONFIDENCE", "0.85"))
 IMG_SIZE = 224
 SEED = 42
 
